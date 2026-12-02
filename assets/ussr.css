@@ -215,3 +215,12 @@ footer .disp,[data-theme="dark"] footer .disp{text-shadow:none}
 .pill .kicker{color:#f6e7c4;opacity:.8}
 .valo td:first-child{color:var(--accent)}
 .sticker .flag{background:#f6e7c4;border-width:1.5px}
+/* Conseils de la prof (02/12/2026) : présentation en points, illustration plus présente sur la couverture */
+.about-pts{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.about-pts li{border-left:4px solid var(--accent);padding:4px 0 4px 14px;font-size:1.08rem}
+.about-pts b{display:block;font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--accent)}
+.pill .speaker{opacity:.5}
+.strengths .label{letter-spacing:.1em}
+@media print{.about-pts{gap:6px}.about-pts li{font-size:.9rem;padding:2px 0 2px 10px}}
+/* Impression et version papier : mêmes couleurs que le site (style.css remettait le bleu de l'ancien thème) */
+@media print{html[data-theme][data-theme]{--accent:#b3261e;--brand:#b3261e;--navy:#b3261e;--accent-soft:#f6ddd6;--text:#141414;--muted:#4b4336;--line:#d8cbb4}}

@@ -48,6 +48,12 @@ Lues au début de chaque session. Mettre à jour à la fin d'une tâche quand un
 - **Pitch** refait selon la méthode des points forts (copie corrigée par la prof : un point fort par paragraphe, connecteurs, exemple précis) : électronique (prototype), relationnel (animation, enfants autistes, pictogrammes), autonomie (voyage seul) ; projet : école d'ingénieurs en alternance en électronique, puis électronique audio. Dans « Mon pitch » + Word/PDF envoyés.
 - Photos du voyage : 6 (En route = gare de St Pancras à l'arrivée de l'Eurostar), dans l'ordre du trajet.
 
+## Conseils de la prof (feuille du 02/12/2026), appliqués
+- Page de garde : peu de texte (cartouche retiré), illustration plus visible ; **version papier A4 verticale** = `assets/Portfolio-Paul-Signe.pdf` (bouton « Version papier (PDF) » sur la couverture). **À regénérer après chaque changement** (Playwright `page.pdf` A4 + `beforeprint`, `reducedMotion:'reduce'`, 13 pages) ; à l'impression, `ussr.css` force le rouge (style.css remettait le bleu).
+- Pas de gros paragraphes : présentation en points (`.about-pts`). 3 points forts = **2 techniques (électronique, fabrication) + 1 transversal (relationnel)**, liés à la formation, sans redite avec les chiffres clés ; le pitch suit le même ordre.
+- Compétences (savoir-faire) en **verbes** ; dans le tableau, seules « situation concrète » et « ce que j'apporte en stage » sont rédigées (phrases).
+- À obtenir de Paul : **durée en mois + heures/semaine** de chaque mission ; **avis de stage** (La Poste) à mettre en annexe ; version « libre » du CV sur le portfolio = facultatif.
+
 ## Règles CV (fiche « Le CV » de l'ENSAM + filtres ATS)
 - 1 page, une seule colonne, Arial, ni tableau ni zone de texte ; images (photo, QR) en ancrage flottant seulement.
 - Titre = « Élève Bachelor de Technologie ENSAM 2e année », objectif daté dessous, nom dans les références (pas en titre).

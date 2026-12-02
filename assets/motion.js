@@ -7,7 +7,7 @@
   var fly = [].slice.call(document.querySelectorAll('.fly > span'));
 
   // Blocs qui arrivent en glissant (et ceux déjà dépassés s'affichent tout de suite : un défilement rapide ne doit rien sauter)
-  var REV = '.cartouche,.toc>li,.about-title,.about p,.about figure,.strengths article,.stats>div,.pitch,.banner p,.hero-band,.pick,.panel:not([hidden]) .sheet,.panel:not([hidden]).sheet,.table-wrap,.annexes article,.contact-box,footer .disp';
+  var REV = '.cartouche,.toc>li,.about-title,.about-pts li,.about figure,.strengths article,.stats>div,.pitch,.banner p,.hero-band,.pick,.panel:not([hidden]) .sheet,.panel:not([hidden]).sheet,.table-wrap,.annexes article,.contact-box,footer .disp';
   var items = on ? [].slice.call(document.querySelectorAll(REV)) : [];
   items.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--d', (i % 4) * 70 + 'ms'); });
   function showAll() { items.forEach(function (el) { el.classList.add('in'); }); }

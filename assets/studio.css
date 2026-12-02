@@ -1,0 +1,159 @@
+/* Thème « studio » du portfolio pro (demandé par Paul le 02/12/2026, d'après carlesfaus.com) :
+   fond blanc, texte noir, gris pour l'inactif ; nom géant en grotesque serrée (Inter Tight) ;
+   petites capitales à chasse fixe entre crochets (JetBrains Mono) ; photos qui flottent avec inertie ;
+   texte qui s'inverse sur les photos (mix-blend-mode: difference) ; liens qui clignotent au survol.
+   Chargé après ussr.css (index.html, cv.html) : il le remplace visuellement, la ville n'est pas touchée. */
+:root{
+  --bg:#fff; --bg-2:#f4f4f4; --surface:#fff; --text:#000; --muted:#8a8a8a; --accent:#000; --accent-soft:#f1f1f1;
+  --line:#000; --brand:#000; --navy:#000; --on-brand:#fff; --on-brand-soft:rgba(255,255,255,.75); --brand-line:rgba(255,255,255,.4);
+  --cream:#fff; --yellow:#000; --plus:#f3f3f3; --minus:#f3f3f3; --ink:#000; --hard:none; --shadow:none;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif; --cond:"JetBrains Mono",ui-monospace,monospace; --serif:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#000; --bg-2:#0d0d0d; --surface:#000; --text:#fff; --muted:#8a8a8a; --accent:#fff; --accent-soft:#151515;
+  --line:#fff; --brand:#fff; --navy:#fff; --on-brand:#000; --on-brand-soft:rgba(0,0,0,.7); --cream:#000; --yellow:#fff;
+  --plus:#111; --minus:#111; --ink:#fff;
+}
+body{font-size:1rem;line-height:1.5;background:var(--bg);color:var(--text)}
+::selection{background:#000;color:#fff}
+
+/* Typographie : titres serrés, petites capitales mono entre crochets */
+.disp{font-family:var(--display);font-weight:600;letter-spacing:-.055em;line-height:.92;text-transform:none}
+.label,.btn,.nav ul a,.nav .cv-link,.rail a,.pick .t,.pick .d,.flow li,.valo th,.toc .n,.banner small{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.label{font-size:.72rem;color:var(--muted)}
+.head h2,.about-title h2,.xp-head h3{color:var(--text)}
+.head h2::after{display:none}
+.head h2{font-size:clamp(2.6rem,7vw,6rem)}
+
+/* Liens-boutons : texte nu entre crochets, clignotent au survol */
+.btn,.btn.solid,.btn.light{background:none!important;border:0;padding:6px 2px;color:inherit;box-shadow:none;font-size:.8rem}
+.btn::before{content:"["}.btn::after{content:"]"}
+.btn:hover{transform:none;box-shadow:none;animation:cf-blink .3s steps(1,end) 2}
+.btn.solid:hover,.btn.light:hover{background:none;color:inherit}
+@keyframes cf-blink{50%{opacity:.25}}
+
+/* Barre du haut : fine, blanche, liens entre crochets */
+.nav{background:var(--bg);border:0;border-bottom:1px solid var(--line);box-shadow:none;margin:0;top:0;padding:10px 18px}
+.nav .brand{font-family:var(--display);font-weight:600;letter-spacing:-.05em;color:var(--text);font-size:1.15rem}
+.nav ul a{font-size:.74rem}
+.nav ul a::before{content:"["}.nav ul a::after{content:"]"}
+.nav ul a:hover{text-decoration:none;animation:cf-blink .3s steps(1,end) 2}
+.icon-btn{border-color:var(--line)}
+
+/* Rail des chapitres : mono, gris quand inactif */
+@media (min-width:1200px){
+  .rail{border-right:1px solid var(--line);background:var(--bg)}
+  .rail-id{font-family:var(--display);font-weight:600;letter-spacing:-.05em;text-transform:none;color:var(--text);font-size:1.3rem}
+  .rail a:not(.rail-id){border-left:0;padding-left:0;font-size:.74rem;color:var(--muted)}
+  .rail a i{font-family:var(--cond);font-size:.74rem}
+  .rail a:hover,.rail a.on{color:var(--text);padding-left:0}
+  .rail a.on span::before{content:"→ "}
+  .rail a.on i{color:var(--text)}
+  .nav ul{visibility:visible}
+}
+
+/* Page de garde : blanc, nom géant au centre, photos qui flottent autour */
+.home{padding:0}
+.pill{background:var(--bg);color:var(--text);border:0;box-shadow:none;min-height:calc(100vh - 56px);place-items:center;text-align:center;overflow:hidden;isolation:isolate}
+.pill::before,.pill::after,.pill .speaker,.pill .fly{display:none}
+.pill>div:not(.cf-field){position:relative;z-index:2;mix-blend-mode:difference;color:#fff}
+.pill h1{color:#fff;text-shadow:none;transform:none;margin:0 0 14px;font-size:clamp(3.6rem,13.5vw,12rem);letter-spacing:-.07em;line-height:.85}
+.pill .kicker,.pill .role{color:#fff;font-family:var(--cond);font-style:normal;text-transform:uppercase;font-size:.78rem;letter-spacing:.02em;opacity:1}
+.pill .role::before{content:"["}.pill .role::after{content:"]"}
+.pill .btns{justify-content:center;gap:20px}
+.pill .btn{color:#fff}
+.pill>.cf-field{position:absolute;inset:0;z-index:1}
+.cf-field img{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--r);height:auto;object-fit:cover;transform:translate3d(0,var(--dy,0px),0);will-change:transform;opacity:0;transition:opacity 1s var(--ease)}
+.cf-field.on img{opacity:1}
+
+/* Autocollant : petit cadre noir et blanc */
+.sticker{transform:none}
+.sticker .flag{background:var(--bg);color:var(--text);border:1px solid var(--line);box-shadow:none;font-family:var(--cond);font-weight:400;text-transform:uppercase;font-size:.7rem}
+.sticker .flag small{font-family:var(--cond)}
+.sticker:hover{transform:none}
+
+/* Sections, cartes, fiches : filets noirs fins, aucun aplat coloré */
+.about-title{border-bottom:1px solid var(--line)}
+.about figure img{box-shadow:none;border:0;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease)}
+.about figure img:hover{filter:none}
+.about-pts li{border-left:1px solid var(--line)}
+.about-pts b{color:var(--muted);font-family:var(--cond);font-weight:400}
+.strengths article,.annexes article{border-top:1px solid var(--line)}
+.strengths .label,.annexes .label{color:var(--muted)}
+.stats,.stats div{border-color:var(--line);border-width:1px}
+.stats .disp{color:var(--text)}
+.pitch{border:1px solid var(--line);box-shadow:none}
+.pitch summary .disp,.pitch summary::after{color:var(--text)}
+.toc>li,.toc>li:last-child{border-width:1px}
+.toc .n{color:var(--muted);font-size:.8rem}
+.toc .n::before{content:"["}.toc .n::after{content:"]"}
+.banner{background:#000;color:#fff;background-image:none;border:0}
+.banner p{font-family:var(--display);font-weight:600;letter-spacing:-.05em}
+[data-theme="dark"] .banner{background:#fff;color:#000}
+.hero-band{background:var(--bg);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.hero-band p{color:var(--text);text-shadow:none;font-family:var(--display);letter-spacing:-.06em}
+.pick .card{background:var(--bg);border:0;box-shadow:none}
+.pick img{filter:grayscale(1);transition:filter .6s var(--ease),transform 1.2s var(--ease)}
+.pick:hover img,.pick[aria-pressed="true"] img{filter:none;transform:scale(1.03)}
+.pick .t{color:var(--text);font-size:.78rem;padding:10px 0 0;text-align:left}
+.pick .t::before{content:"["}.pick .t::after{content:"]"}
+.pick .d{text-align:left;font-size:.68rem;color:var(--muted)}
+.pick:hover .card{transform:none;box-shadow:none}
+.pick[aria-pressed="true"] .card{background:var(--bg);box-shadow:none;outline:0}
+.pick[aria-pressed="true"] .t{background:#000;color:#fff;display:inline-block;padding:2px 4px;margin-top:8px}
+[data-theme="dark"] .pick[aria-pressed="true"] .t{background:#fff;color:#000}
+.sheet,.sheet.fiche{border:1px solid var(--line);box-shadow:none}
+.sheet h3,.sheet h4,.sheet .label{color:var(--text)}
+.xp-band,.tools-strip{background:#000;border:0}
+.xp-band span{color:#fff;font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:.85rem}
+[data-theme="dark"] .xp-band,[data-theme="dark"] .tools-strip{background:#151515}
+.valo th{background:#000;color:#fff;border-bottom:0;font-size:.68rem}
+.valo td:first-child{color:var(--text)}
+.contact-box{background:#000;color:#fff;border:0;box-shadow:none}
+.contact-box h2{color:#fff;letter-spacing:-.06em}
+.contact-box .btn{color:#fff}
+[data-theme="dark"] .contact-box{background:#111}
+footer .disp{color:var(--text);text-shadow:none;letter-spacing:-.06em}
+[data-theme="dark"] footer .disp{text-shadow:none}
+
+/* Chapitres : page blanche, titre géant, une photo qui glisse dessous ; le titre s'inverse en passant dessus */
+.ch-stick{background:var(--bg);color:var(--text)}
+.ch-stick::before{content:"";position:absolute;z-index:0;inset:auto;right:12%;top:18%;width:min(30vw,420px);aspect-ratio:4/5;background:var(--img) center/cover;filter:grayscale(1);transform:translate3d(0,calc((.5 - var(--p)) * 55vh),0)}
+.ch-rays{display:none}
+.ch-num{color:var(--muted);-webkit-text-stroke:0;font-family:var(--cond);font-size:.8rem;opacity:1;z-index:2}
+.ch-num::before{content:"["}.ch-num::after{content:"]"}
+.ch-title{z-index:2;color:#fff;mix-blend-mode:difference;text-shadow:none;letter-spacing:-.07em;font-size:clamp(2.6rem,10vw,10rem)}
+.ch-tag{z-index:2;font-family:var(--cond);font-style:normal;text-transform:uppercase;font-size:.8rem;color:var(--muted)}
+.ch-tag::first-letter{font-size:1em;color:inherit}
+.ch-words i{font-family:var(--cond);font-style:normal;text-transform:uppercase;font-size:.72rem;color:var(--muted);z-index:2}
+.ch-words i::before{content:"[";color:inherit}.ch-words i::after{content:"]"}
+.chapter::after{display:none}
+[data-theme="dark"] .ch-stick{background:#000}
+
+/* Intro : écran blanc, nom et fine barre de chargement */
+.mo-intro{background:var(--bg);color:var(--text)}
+.mo-intro svg{display:none}
+.mo-intro p{color:var(--text);text-shadow:none;letter-spacing:-.07em;font-size:clamp(3rem,10vw,8rem);animation:rise .9s .2s var(--ease) both}
+.mo-intro small{font-family:var(--cond);letter-spacing:.02em;animation:none}
+.mo-intro::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:currentColor;transform-origin:left;animation:cf-load 1.8s var(--ease) forwards}
+@keyframes cf-load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:reduce){.cf-field img{opacity:1;transition:none}.btn:hover,.nav ul a:hover{animation:none}}
+@media (max-width:760px){.cf-field img{width:calc(var(--w) * 2.2)}.ch-stick::before{width:46vw;right:6%}}
+@media print{
+  html[data-theme][data-theme]{--accent:#000;--brand:#000;--navy:#000;--accent-soft:#f1f1f1;--text:#000;--muted:#666;--line:#bbb}
+  .cf-field{display:none}
+  .pill{min-height:auto}
+  .pill>div:not(.cf-field){mix-blend-mode:normal;color:#000}
+  .pill h1,.pill .kicker,.pill .role{color:#000}
+  .banner{background:#000!important;color:#fff!important}
+}
+/* Version papier : la page de garde garde ses photos (couverture illustrée demandée par la prof), sans animation */
+@media print{
+  .pill>.cf-field{display:block}
+  .cf-field img{opacity:1!important;transform:none!important;transition:none}
+  .pill{min-height:250mm;place-items:center}
+  .pill>div:not(.cf-field){mix-blend-mode:difference;color:#fff}
+  .pill h1,.pill .kicker,.pill .role{color:#fff}
+}

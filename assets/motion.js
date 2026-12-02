@@ -35,6 +35,22 @@
   if (on) { addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); frame(); }
   else chapters.forEach(function (c) { c.style.setProperty('--p', 1); });
 
+  // Page de garde façon carlesfaus.com : les photos flottent et suivent le défilement avec de l'inertie (lissage « lerp »)
+  var field = document.querySelector('.cf-field');
+  if (field) {
+    var imgs = [].slice.call(field.querySelectorAll('img')), cur = imgs.map(function () { return 0; });
+    setTimeout(function () { field.classList.add('on'); }, on ? 150 : 0);
+    if (on) (function drift(t) {
+      var y = scrollY;
+      if (y < innerHeight * 1.3) imgs.forEach(function (im, i) {
+        var k = +im.style.getPropertyValue('--k') || 1, target = -y * k * 0.55 + Math.sin(t / 2600 + i * 1.7) * 14;
+        cur[i] += (target - cur[i]) * 0.07;
+        im.style.setProperty('--dy', cur[i].toFixed(1) + 'px');
+      });
+      requestAnimationFrame(drift);
+    })(0);
+  }
+
   // Intro : écran bleu nuit, épure au compas qui se trace, nom, puis rideau qui se lève (une fois par visite)
   var seen; try { seen = sessionStorage.getItem('intro'); } catch (e) {}
   if (!on || seen || location.hash.length > 1) return;

@@ -75,8 +75,7 @@ body{font-size:1rem;line-height:1.5;background:var(--bg);color:var(--text)}
 
 /* Sections, cartes, fiches : filets noirs fins, aucun aplat coloré */
 .about-title{border-bottom:1px solid var(--line)}
-.about figure img{box-shadow:none;border:0;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease)}
-.about figure img:hover{filter:none}
+.about figure img{box-shadow:none;border:0}
 .about-pts li{border-left:1px solid var(--line)}
 .about-pts b{color:var(--muted);font-family:var(--cond);font-weight:400}
 .strengths article,.annexes article{border-top:1px solid var(--line)}
@@ -94,7 +93,7 @@ body{font-size:1rem;line-height:1.5;background:var(--bg);color:var(--text)}
 .hero-band{background:var(--bg);color:var(--text);border:1px solid var(--line);box-shadow:none}
 .hero-band p{color:var(--text);text-shadow:none;font-family:var(--display);letter-spacing:-.06em}
 .pick .card{background:var(--bg);border:0;box-shadow:none}
-.pick img{filter:grayscale(1);transition:filter .6s var(--ease),transform 1.2s var(--ease)}
+.pick img{transition:transform 1.2s var(--ease)}
 .pick:hover img,.pick[aria-pressed="true"] img{filter:none;transform:scale(1.03)}
 .pick .t{color:var(--text);font-size:.78rem;padding:10px 0 0;text-align:left}
 .pick .t::before{content:"["}.pick .t::after{content:"]"}
@@ -119,7 +118,7 @@ footer .disp{color:var(--text);text-shadow:none;letter-spacing:-.06em}
 
 /* Chapitres : page blanche, titre géant, une photo qui glisse dessous ; le titre s'inverse en passant dessus */
 .ch-stick{background:var(--bg);color:var(--text)}
-.ch-stick::before{content:"";position:absolute;z-index:0;inset:auto;right:12%;top:18%;width:min(30vw,420px);aspect-ratio:4/5;background:var(--img) center/cover;filter:grayscale(1);transform:translate3d(0,calc((.5 - var(--p)) * 55vh),0)}
+.ch-stick::before{content:"";position:absolute;z-index:0;inset:auto;right:12%;top:18%;width:min(30vw,420px);aspect-ratio:4/5;background:var(--img) center/cover;transform:translate3d(0,calc((.5 - var(--p)) * 55vh),0)}
 .ch-rays{display:none}
 .ch-num{color:var(--muted);-webkit-text-stroke:0;font-family:var(--cond);font-size:.8rem;opacity:1;z-index:2}
 .ch-num::before{content:"["}.ch-num::after{content:"]"}
@@ -157,3 +156,19 @@ footer .disp{color:var(--text);text-shadow:none;letter-spacing:-.06em}
   .pill>div:not(.cf-field){mix-blend-mode:difference;color:#fff}
   .pill h1,.pill .kicker,.pill .role{color:#fff}
 }
+
+/* Plus concis (demandé par Paul le 02/12/2026) : chapitres plus courts, espaces resserrés, décor superflu retiré ; images en couleur */
+.chapter{height:120vh;margin:0 calc(-1 * clamp(16px,4vw,48px)) clamp(24px,4vw,48px)}
+@media (max-width:760px){.chapter{height:105vh}}
+@media (prefers-reduced-motion:reduce){.chapter{height:80vh}}
+.ch-words,.hero-band{display:none}
+section{padding:clamp(48px,6vw,84px) clamp(16px,4vw,48px)}
+section.ch{padding-top:0}
+.head{margin-bottom:clamp(24px,3vw,40px)}
+.about-title{margin-bottom:28px;padding-bottom:14px}
+.strengths{margin-top:40px}
+.stats{margin-top:36px}
+.pitch{margin-top:36px}
+footer{padding:clamp(48px,6vw,80px) 16px 28px}
+footer .small{margin-top:40px}
+@media print{.hero-band{display:none}}

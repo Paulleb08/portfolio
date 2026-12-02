@@ -52,7 +52,9 @@ Lues au début de chaque session. Mettre à jour à la fin d'une tâche quand un
 - Page de garde : peu de texte (cartouche retiré), illustration plus visible ; **version papier A4 verticale** = `assets/Portfolio-Paul-Signe.pdf` (bouton « Version papier (PDF) » sur la couverture). **À regénérer après chaque changement** (Playwright `page.pdf` A4 + `beforeprint`, `reducedMotion:'reduce'`, 13 pages) ; à l'impression, `ussr.css` force le rouge (style.css remettait le bleu).
 - Pas de gros paragraphes : présentation en points (`.about-pts`). 3 points forts = **2 techniques (électronique, fabrication) + 1 transversal (relationnel)**, liés à la formation, sans redite avec les chiffres clés ; le pitch suit le même ordre.
 - Compétences (savoir-faire) en **verbes** ; dans le tableau, seules « situation concrète » et « ce que j'apporte en stage » sont rédigées (phrases).
-- À obtenir de Paul : **durée en mois + heures/semaine** de chaque mission ; **avis de stage** (La Poste) à mettre en annexe ; version « libre » du CV sur le portfolio = facultatif.
+- **Durées (questionnaire du 02/12/2026)** : projets école = **1 séance de 4 h/semaine** (prototype 30 semaines ≈ 7 mois, usinage 6 semaines) ; La Poste = **147 h en 21 vacations de 7 h, 35 h/semaine** (attestation de stage) ; animateur + enfants autistes = **37 h/semaine** ; « projet robot » = le prototype (confirmé) ; point transversal = **relationnel** (confirmé). CV FR/EN : « 2026 (30 semaines, 4 h/semaine) ».
+- **Annexe D = appréciation de stage La Poste** (`assets/Appreciation-stage-La-Poste.pdf`, 70/100, « stagiaire de qualité ») : date de naissance, n° d'étudiant, n° de convention, mail de la tutrice et signature **masqués** (site public). L'**attestation** de stage n'est PAS publiée (adresse, téléphone). Impression : `#xp-1 .sheet{font-size:.88rem}` sinon 14 pages.
+- Version « libre » du CV sur le portfolio : facultatif, pas encore demandé.
 
 ## Règles CV (fiche « Le CV » de l'ENSAM + filtres ATS)
 - 1 page, une seule colonne, Arial, ni tableau ni zone de texte ; images (photo, QR) en ancrage flottant seulement.

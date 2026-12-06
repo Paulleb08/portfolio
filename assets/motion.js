@@ -7,7 +7,7 @@
   var fly = [].slice.call(document.querySelectorAll('.fly > span'));
 
   // Blocs qui arrivent en glissant (et ceux déjà dépassés s'affichent tout de suite : un défilement rapide ne doit rien sauter)
-  var REV = '.cartouche,.toc>li,.about-title,.about-pts li,.about figure,.strengths article,.stats>div,.pitch,.banner p,.hero-band,.pick,.panel:not([hidden]) .sheet,.panel:not([hidden]).sheet,.table-wrap,.annexes article,.contact-box,footer .disp';
+  var REV = '.cartouche,.toc>li,.about-title,.about-pts li,.about figure,.strengths article,.stats>div,.pitch,.banner p,.hero-band,.panel:not([hidden]) .sheet,.panel:not([hidden]).sheet,.table-wrap,.annexes article,.contact-box,footer .disp';
   var items = on ? [].slice.call(document.querySelectorAll(REV)) : [];
   items.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--d', (i % 4) * 70 + 'ms'); });
   function showAll() { items.forEach(function (el) { el.classList.add('in'); }); }
@@ -64,4 +64,63 @@
   function close() { o.classList.add('out'); setTimeout(function () { o.remove(); }, 900); }
   o.addEventListener('click', close);
   setTimeout(close, 2300);
+})();
+
+// Fiches sur un anneau 3D (vidéos envoyées par Paul le 06/12/2026) : glisser ou flèches pour tourner,
+// clic sur la carte de face = ouvrir la fiche, clic sur une carte de côté = l'amener de face. Bouton Grille / Anneau.
+(function () {
+  var stage = document.querySelector('.ring-stage'), ring = stage && stage.querySelector('.picker');
+  if (!ring) return;
+  var picks = [].slice.call(ring.querySelectorAll('.pick')), n = picks.length, step = 360 / n, sec = document.getElementById('missions');
+  var mode = document.querySelector('.ring-mode'), cur = 0, angle = 0;
+  picks.forEach(function (p, i) { p.style.setProperty('--i', i); });
+  ring.style.setProperty('--step', step + 'deg');
+  function go(i) {
+    var d = ((i - cur) % n + n + n / 2) % n - n / 2; // plus court chemin
+    cur = (i + n) % n; angle -= d * step;
+    ring.style.setProperty('--a', angle + 'deg');
+    picks.forEach(function (p, k) { p.classList.toggle('front', k === cur); p.tabIndex = k === cur ? 0 : -1; });
+  }
+  function on(v) {
+    sec.classList.toggle('ring-on', v); mode.textContent = v ? 'Grille' : 'Anneau'; mode.setAttribute('aria-pressed', String(!v));
+    picks.forEach(function (p) { p.tabIndex = 0; });
+    if (v) go(cur);
+  }
+  // Un clic sur une carte de côté la fait tourner au lieu d'ouvrir la fiche (écouteur en capture, avant celui de la carte)
+  var moved = false;
+  ring.addEventListener('click', function (e) {
+    if (!sec.classList.contains('ring-on')) return;
+    var p = e.target.closest('.pick'); if (!p) return;
+    if (moved || !p.classList.contains('front')) { e.stopPropagation(); e.preventDefault(); if (!moved) go(picks.indexOf(p)); }
+  }, true);
+  var x0 = 0, a0 = 0;
+  stage.addEventListener('pointerdown', function (e) { if (!sec.classList.contains('ring-on')) return; x0 = e.clientX; a0 = angle; moved = false; stage.classList.add('drag'); });
+  stage.addEventListener('pointermove', function (e) {
+    if (!stage.classList.contains('drag')) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 6) { moved = true; try { stage.setPointerCapture(e.pointerId); } catch (er) {} } // capture seulement en glissant, sinon le clic n'atteint plus la carte
+    ring.style.setProperty('--a', (a0 + dx * 0.35) + 'deg');
+  });
+  function end(e) {
+    if (!stage.classList.contains('drag')) return; stage.classList.remove('drag');
+    var a = a0 + (e.clientX - x0) * 0.35, k = Math.round(-a / step); angle = -k * step; cur = ((k % n) + n) % n;
+    ring.style.setProperty('--a', angle + 'deg');
+    picks.forEach(function (p, j) { p.classList.toggle('front', j === cur); p.tabIndex = j === cur ? 0 : -1; });
+    setTimeout(function () { moved = false; }, 0);
+  }
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  document.querySelector('.ring-prev').addEventListener('click', function () { go(cur - 1); });
+  document.querySelector('.ring-next').addEventListener('click', function () { go(cur + 1); });
+  stage.addEventListener('keydown', function (e) { if (!sec.classList.contains('ring-on')) return; if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } });
+  mode.addEventListener('click', function () { on(!sec.classList.contains('ring-on')); });
+  on(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  addEventListener('beforeprint', function () { sec.classList.remove('ring-on'); });
+})();
+
+// Ticket de contact : s'imprime quand il arrive à l'écran
+(function () {
+  var w = document.querySelector('.receipt-wrap'); if (!w) return;
+  if (!('IntersectionObserver' in window)) { w.classList.add('in'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { w.classList.add('in'); io.disconnect(); } }, { threshold: .35 });
+  io.observe(w);
 })();

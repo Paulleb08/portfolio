@@ -235,3 +235,52 @@ footer .small{margin-top:40px}
 .disc::before{content:"";position:absolute;inset:16%;border-radius:50%;background:var(--img) center/cover;-webkit-mask:radial-gradient(circle,#0000 0 20%,#000 21%);mask:radial-gradient(circle,#0000 0 20%,#000 21%)}
 .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%)}
 @media (max-width:760px){.ring-on .player{margin-top:-20px;gap:10px;padding:12px}.pl-btns{display:none}}
+
+/* ===== Lecture sur téléphone (demandé par Paul le 06/12/2026) ===== */
+@media (max-width:760px){
+  html{scroll-padding-top:64px}
+  .panel{scroll-margin-top:64px}
+  /* barre du haut sur une seule ligne : le sommaire et les chapitres suffisent pour naviguer */
+  .nav{flex-wrap:nowrap;padding:8px 14px;gap:8px}
+  .nav ul{display:none}
+  .nav .lang select.goog-te-combo{max-width:104px;font-size:.78rem}
+  .nav .cv-link{display:inline-block;padding:10px 4px}
+  .icon-btn{width:40px;height:40px}
+  /* page de garde : photos sur les bords, centre dégagé pour le nom */
+  .pill{min-height:calc(100svh - 58px);padding:20px 16px}
+  .cf-field img{width:calc(var(--w) * 1.5)}
+  .cf-field img:nth-child(1){left:2%;top:4%}.cf-field img:nth-child(2){left:70%;top:3%}.cf-field img:nth-child(3){left:3%;top:76%}
+  .cf-field img:nth-child(4){left:36%;top:2%}.cf-field img:nth-child(5){left:78%;top:72%}.cf-field img:nth-child(6){left:42%;top:82%}
+  .cf-field img:nth-child(n+7){display:none}
+  .pill h1{font-size:clamp(3.2rem,18vw,5.5rem)}
+  .pill .btns{flex-direction:column;gap:4px}
+  /* chapitres : un titre fixe au lieu d'une page blanche qui défile */
+  .chapter{height:auto;margin-bottom:24px;--p:1!important}
+  .ch-stick{position:relative;height:46vh;min-height:300px}
+  .ch-stick::before{transform:none;top:12%;right:5%;width:42vw}
+  .ch-title{bottom:72px;font-size:clamp(2.6rem,13vw,4rem);transform:none}
+  .ch-tag{bottom:28px;opacity:1;transform:none;font-size:.78rem}
+  .ch-num{top:24px}
+  /* textes et zones à toucher */
+  body{font-size:1.02rem}
+  .label,.pick .d,.toc .n,.valo th,small{font-size:.8rem}
+  .toc ol a{display:block;padding:9px 0}
+  .contact-box li a,.contact-box li{display:inline-block;padding:7px 0}
+  .ring-bar .btn{padding:12px 10px}
+  .btn{padding:12px 4px}
+  /* tableau de valorisation : une carte par expérience au lieu d'un tableau à faire défiler */
+  .scroll-hint{display:none!important}
+  .table-wrap{overflow:visible}
+  .valo{min-width:0;font-size:.95rem}
+  .valo thead{display:none}
+  .valo,.valo tbody,.valo tr,.valo td{display:block;width:auto}
+  .valo tr{border:1px solid var(--line);margin-bottom:16px}
+  .valo td{border-top:1px solid var(--line);padding:10px 14px}
+  .valo td:first-child{border-top:0;width:auto;background:#000;color:#fff;font-weight:600}
+  .valo td:first-child small{color:rgba(255,255,255,.7)}
+  .valo td:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--cond);text-transform:uppercase;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+  .valo tr:nth-child(even) td{background:none}
+  .valo tr:nth-child(even) td:first-child{background:#000}
+  [data-theme="dark"] .valo td:first-child{background:#fff;color:#000}
+  [data-theme="dark"] .valo td:first-child small{color:#444}
+}

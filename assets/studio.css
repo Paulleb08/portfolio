@@ -333,3 +333,23 @@ footer .small{margin-top:40px}
 [data-theme="dark"] .sheet.fiche::before{border-color:#fff}
 @media (max-width:560px){.sheet.fiche::before{right:10px;min-width:160px;font-size:.58rem}}
 @media print{.sheet.fiche::before{display:none}}
+
+/* ===== Moins d'espaces blancs (demandé par Paul le 06/12/2026) ===== */
+/* Chapitres : bandeau compact partout (plus d'écran presque vide pendant le défilement) */
+.chapter{height:auto;margin:0 calc(-1 * clamp(16px,4vw,48px)) clamp(20px,3vw,36px);--p:1!important}
+.ch-stick{position:relative;height:clamp(300px,44vh,420px)}
+.ch-stick::before{transform:none;top:14%;right:8%;width:min(24vw,300px)}
+.ch-title{bottom:clamp(64px,9vh,96px);transform:none}
+.ch-tag{bottom:clamp(24px,4vh,40px);opacity:1;transform:none}
+/* Ticket : la zone grandit pendant l'impression au lieu d'être réservée vide */
+.receipt-clip{max-height:24px;transition:max-height 3.2s steps(30,end)}
+.receipt-wrap.in .receipt-clip{max-height:720px}
+/* Espacements resserrés */
+section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)}
+.retro{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(20px,3vw,36px)}
+.annexes{gap:clamp(16px,2.5vw,28px)}
+.annexes article{padding-top:14px}
+.annexes .btn{margin-top:8px}
+.receipt-wrap{margin-bottom:clamp(16px,3vw,32px)}
+@media (max-width:760px){.annexes article p{margin-bottom:0}.annexes h3{margin:4px 0 6px}}
+@media (prefers-reduced-motion:reduce){.receipt-clip{max-height:none;transition:none}}

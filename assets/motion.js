@@ -91,8 +91,36 @@
   ring.addEventListener('click', function (e) {
     if (!sec.classList.contains('ring-on')) return;
     var p = e.target.closest('.pick'); if (!p) return;
-    if (moved || !p.classList.contains('front')) { e.stopPropagation(); e.preventDefault(); if (!moved) go(picks.indexOf(p)); }
+    if (moved || !p.classList.contains('front')) { e.stopPropagation(); e.preventDefault(); if (!moved) go(picks.indexOf(p)); return; }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && play(p)) { e.stopPropagation(); e.preventDefault(); }
   }, true);
+  // La fiche de face devient un disque qui sort du carnet, tourne et entre dans le lecteur, puis la fiche s'ouvre
+  var player = document.querySelector('.player'), busy = false;
+  function play(p) {
+    if (busy || !player || !player.animate) return false;
+    busy = true;
+    var c = p.querySelector('.card').getBoundingClientRect(), s = player.querySelector('.pl-slot').getBoundingClientRect(), d = document.createElement('div');
+    var size = Math.min(c.width * .82, 220), x0 = c.left + c.width / 2 - size / 2, y0 = c.top + c.height / 2 - size / 2;
+    var dx = s.left + s.width / 2 - size / 2 - x0, dy = s.top - size / 2 - y0;
+    d.className = 'disc'; d.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + size + 'px;height:' + size + 'px';
+    d.style.setProperty('--img', 'url("' + p.querySelector('img').src + '")'); // adresse complète : sinon résolue depuis assets/
+    document.body.appendChild(d);
+    var lcd = player.querySelector('.pl-t'), n = String(picks.indexOf(p) + 1).padStart(2, '0');
+    d.animate([
+      { transform: 'translate(0,0) scale(.55) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(0,' + (-c.height * .32) + 'px) scale(1) rotate(200deg)', opacity: 1, offset: .32 },
+      { transform: 'translate(' + dx + 'px,' + (dy - 30) + 'px) scale(.92) rotate(620deg)', opacity: 1, offset: .72 },
+      { transform: 'translate(' + dx + 'px,' + (dy + size * .45) + 'px) scale(.92,.08) rotate(760deg)', opacity: 0 }
+    ], { duration: 1500, easing: 'cubic-bezier(.65,0,.25,1)' }).onfinish = function () {
+      d.remove(); player.classList.add('playing');
+      lcd.textContent = '▶ ' + n + ' — ' + p.querySelector('.t').textContent;
+      setTimeout(function () {
+        busy = false; showPanel(p.dataset.show);
+        var f = document.getElementById(p.dataset.show); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 450);
+    };
+    return true;
+  }
   var x0 = 0, a0 = 0;
   stage.addEventListener('pointerdown', function (e) { if (!sec.classList.contains('ring-on')) return; x0 = e.clientX; a0 = angle; moved = false; stage.classList.add('drag'); });
   stage.addEventListener('pointermove', function (e) {

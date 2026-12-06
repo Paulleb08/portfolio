@@ -353,3 +353,17 @@ section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)
 .receipt-wrap{margin-bottom:clamp(16px,3vw,32px)}
 @media (max-width:760px){.annexes article p{margin-bottom:0}.annexes h3{margin:4px 0 6px}}
 @media (prefers-reduced-motion:reduce){.receipt-clip{max-height:none;transition:none}}
+
+/* 06/12/2026, « supprime les grands espaces vides avant chaque catégorie » : bandeau de chapitre compact, hauteur fixe
+   (plus rien ne dépend de la hauteur d'écran, même en mode « version ordinateur » sur téléphone), titre + petite photo côte à côte */
+.chapter{height:auto!important;margin:0 calc(-1 * clamp(16px,4vw,48px)) clamp(14px,2.4vw,28px);--p:1!important}
+.ch-stick{position:relative!important;top:auto;height:auto!important;min-height:0!important;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num img" "title img" "tag img";align-items:end;column-gap:clamp(16px,3vw,40px);row-gap:8px;padding:clamp(18px,3vw,36px) clamp(16px,4vw,48px);border-top:1px solid var(--text)}
+.ch-stick::before{grid-area:img;position:static!important;transform:none!important;width:clamp(84px,14vw,180px)!important;aspect-ratio:4/5;align-self:center}
+.ch-num,.ch-title,.ch-tag{position:static!important;inset:auto;transform:none!important;opacity:1!important;margin:0}
+.ch-num{grid-area:num}
+.ch-title{grid-area:title;color:var(--text);mix-blend-mode:normal;font-size:clamp(2.1rem,7vw,6.2rem);line-height:.92;overflow-wrap:break-word}
+.ch-tag{grid-area:tag;font-size:.78rem}
+/* anneau des fiches : moins de vide entre les boutons et les carnets */
+.ring-on .ring-stage{height:clamp(340px,34vw,420px)}
+.ring-on .picker{top:40%}
+@media (max-width:760px){.ring-on .ring-stage{height:350px}}

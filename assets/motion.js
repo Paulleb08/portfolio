@@ -152,3 +152,32 @@
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { w.classList.add('in'); io.disconnect(); } }, { threshold: .35 });
   io.observe(w);
 })();
+
+// Console d'accueil rétro : l'écran tape un message ; une touche survolée (ou la lettre tapée au clavier) décrit sa rubrique
+(function () {
+  var dev = document.querySelector('.device'); if (!dev) return;
+  var txt = dev.querySelector('.dv-txt'), keys = [].slice.call(dev.querySelectorAll('.key')), still = matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+  function type(s) {
+    clearInterval(timer);
+    if (still) { txt.textContent = s; return; }
+    var i = 0; txt.textContent = '';
+    timer = setInterval(function () { txt.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(timer); }, 28);
+  }
+  var intro = ['> Bonjour, je suis Paul Signe.', '> Futur technicien en conception mécanique.', '> Touchez une lettre de mon nom.'], k = 0, loop;
+  function next() { type(intro[k++ % intro.length]); }
+  function start() { if (!still) { next(); loop = setInterval(next, 3400); } }
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { start(); io.disconnect(); } }); io.observe(dev); } else start();
+  keys.forEach(function (key) {
+    function show() { clearInterval(loop); type('> ' + key.querySelector('b').textContent + ' — ' + key.dataset.desc); }
+    key.addEventListener('mouseenter', show); key.addEventListener('focus', show);
+  });
+  addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    var r = dev.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; // seulement quand la console est à l'écran
+    var key = keys.filter(function (x) { return x.querySelector('b').textContent === e.key.toUpperCase() || (e.key === 'Enter' && x.classList.contains('key-enter')); })[0];
+    if (!key) return;
+    key.classList.add('hit'); setTimeout(function () { key.classList.remove('hit'); }, 160);
+    clearInterval(loop); type('> ' + key.querySelector('b').textContent + ' — ' + key.dataset.desc);
+    if (e.key === 'Enter') key.click();
+  });
+})();

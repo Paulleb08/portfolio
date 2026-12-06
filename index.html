@@ -87,6 +87,20 @@
   </div>
   </header>
 
+<!-- ============ CONSOLE D'ACCUEIL (4e vidéo de Paul : ordinateur rétro, touches P-A-U-L-S-I-G-N-E) ============ -->
+<section class="retro no-print" aria-label="Menu rapide">
+  <div class="device">
+    <div class="dv-top">
+      <div class="dv-screen"><p class="dv-bar"><span>PAUL_SIGNE / PORTFOLIO.EXE</span><span>BONJOUR</span></p><p class="dv-line" aria-live="polite"><span class="dv-txt">&gt; Bonjour, je suis Paul Signe.</span><span class="dv-cur">_</span></p></div>
+      <div class="dv-side" aria-hidden="true"><i class="dv-led"></i><span class="dv-grill"></span><i class="dv-knob"></i></div>
+    </div>
+    <div class="dv-slot" aria-hidden="true"></div>
+    <nav class="dv-keys" aria-label="Rubriques"><a class="key k-w" href="#a-propos" data-desc="Qui je suis, ma formation et mes trois points forts."><b>P</b><small>À propos</small></a><a class="key k-k" href="#missions" data-desc="Six expériences, une fiche mission chacune."><b>A</b><small>Fiches</small></a><a class="key k-r" href="#competences" data-desc="Ce que mes expériences m'ont appris, en tableau."><b>U</b><small>Compétences</small></a><a class="key k-w" href="#annexes" data-desc="Plaquette de formation, vision board, CV, appréciation de stage."><b>L</b><small>Annexes</small></a><a class="key k-w" href="cv.html" target="_blank" rel="noopener" data-desc="Mon CV d'une page, à consulter ou à télécharger."><b>S</b><small>Mon CV</small></a><a class="key k-r" href="assets/Portfolio-Paul-Signe.pdf" target="_blank" rel="noopener" data-desc="La version papier du portfolio, en A4."><b>I</b><small>PDF</small></a><a class="key k-k" href="ville.html" target="_blank" rel="noopener" data-desc="Mon vision board en pixel art : mes passions."><b>G</b><small>Ma ville</small></a><a class="key k-w" href="https://www.linkedin.com/in/paul-signe-03346239a" target="_blank" rel="noopener" data-desc="Mon profil LinkedIn."><b>N</b><small>LinkedIn</small></a><a class="key k-r" href="#contact" data-desc="Stage du 12/04 au 02/07/2027, puis alternance 2027-2028."><b>E</b><small>Stage</small></a><a class="key k-k key-enter" href="#contact" data-desc="Me contacter : téléphone, e-mail, LinkedIn."><b>↵</b><small>Me contacter</small></a></nav>
+  </div>
+  <p class="dv-hint">Survolez ou touchez une touche, ou tapez une lettre de mon nom</p>
+  <div class="dv-ticker" aria-hidden="true"><div>Stage technicien du 12/04 au 02/07/2027 ✦ Alternance 2027-2028 ✦ Bachelor de Technologie, Arts et Métiers ✦ Électronique ✦ Fabrication ✦ Relationnel ✦ Anglais B2 ✦&nbsp;</div><div>Stage technicien du 12/04 au 02/07/2027 ✦ Alternance 2027-2028 ✦ Bachelor de Technologie, Arts et Métiers ✦ Électronique ✦ Fabrication ✦ Relationnel ✦ Anglais B2 ✦&nbsp;</div></div>
+</section>
+
 <!-- ============ SOMMAIRE (construit automatiquement) ============ -->
 <section id="sommaire" aria-labelledby="sommaire-t">
   <div class="head"><h2 class="disp" id="sommaire-t">Sommaire</h2></div>
@@ -177,7 +191,7 @@
     <p class="hint">Faites tourner l'anneau, puis cliquez sur la fiche de face : elle se lance dans le lecteur.</p>
 
     <!-- FICHE 01 -->
-    <article class="sheet fiche panel" id="fiche-1" data-group="missions" data-toc-sub="Fiche 01 — Prototype mécatronique">
+    <article class="sheet fiche panel" data-ref="01" id="fiche-1" data-group="missions" data-toc-sub="Fiche 01 — Prototype mécatronique">
       <div class="fhead">
         <div class="no"><small>FICHE</small>01</div>
         <div><h3>Prototype mécatronique</h3><span class="sub">Projet Arts et Métiers — campus de Bordeaux-Talence</span></div>
@@ -224,7 +238,7 @@
     </article>
 
     <!-- FICHE 02 -->
-    <article class="sheet fiche panel" id="fiche-2" data-group="missions" data-toc-sub="Fiche 02 — Usinage conventionnel" hidden>
+    <article class="sheet fiche panel" data-ref="02" id="fiche-2" data-group="missions" data-toc-sub="Fiche 02 — Usinage conventionnel" hidden>
       <div class="fhead">
         <div class="no"><small>FICHE</small>02</div>
         <div><h3>Usinage conventionnel</h3><span class="sub">Atelier Arts et Métiers — campus de Bordeaux-Talence</span></div>
@@ -271,7 +285,7 @@
     <div class="panel" id="xp-1" data-group="missions" data-toc-sub="Fiche 03 — Opérateur de production, La Poste" hidden>
       <div class="xp-head"><h3 class="disp">Stage ouvrier à La Poste</h3><p>19 janvier – 18 février 2026 · 1&nbsp;mois · 35&nbsp;h/semaine</p></div>
       <div class="xp-band"><span>Plateforme Industrielle Courrier · Bordeaux-Cestas</span></div>
-      <article class="sheet fiche">
+      <article class="sheet fiche" data-ref="03">
         <div class="fhead">
           <div class="no"><small>FICHE</small>03</div>
           <div><h3>Opérateur de production</h3><span class="sub">La Poste — Plateforme Industrielle Courrier, Bordeaux-Cestas (33)</span></div>
@@ -330,7 +344,7 @@
     <div class="panel" id="xp-2" data-group="missions" data-toc-sub="Fiche 04 — Animateur BAFA, Arcachon" hidden>
       <div class="xp-head"><h3 class="disp">Animateur en accueil de loisirs</h3><p>2024 – 2026 · 2 saisons de 1&nbsp;mois · 37&nbsp;h/semaine</p></div>
       <div class="xp-band"><img src="assets/img/logo-arcachon.png" alt="Arcachon" width="874" height="412"><span>Les Mille Potes</span></div>
-      <article class="sheet fiche">
+      <article class="sheet fiche" data-ref="04">
         <div class="fhead">
           <div class="no"><small>FICHE</small>04</div>
           <div><h3>Animateur BAFA</h3><span class="sub">Accueil de loisirs Les Mille Potes — Arcachon (33)</span></div>
@@ -380,7 +394,7 @@
     <div class="panel" id="xp-3" data-group="missions" data-toc-sub="Fiche 05 — Accompagnement d'enfants avec TSA" hidden>
       <div class="xp-head"><h3 class="disp">Accompagnement spécialisé</h3><p>2026 · 1&nbsp;mois · 37&nbsp;h/semaine</p></div>
       <div class="xp-band"><span>Enfants autistes, verbaux et non verbaux</span></div>
-      <article class="sheet fiche">
+      <article class="sheet fiche" data-ref="05">
         <div class="fhead">
           <div class="no"><small>FICHE</small>05</div>
           <div><h3>Accompagnement d'enfants avec TSA</h3><span class="sub">Accueil de loisirs, mairie d'Arcachon — enfants autistes, verbaux et non verbaux</span></div>
@@ -427,7 +441,7 @@
     <div class="panel" id="xp-4" data-group="missions" data-toc-sub="Fiche 06 — Voyage seul en Europe, DiscoverEU" hidden>
       <div class="xp-head"><h3 class="disp">Voyage seul en Europe</h3><p>Londres · Amsterdam · Berlin · Prague · Vienne · juillet 2026 · 1&nbsp;mois</p></div>
       <div class="xp-band"><span>DiscoverEU · en train, en sac à dos, seul</span></div>
-      <article class="sheet fiche">
+      <article class="sheet fiche" data-ref="06">
         <div class="fhead">
           <div class="no"><small>FICHE</small>06</div>
           <div><h3>Voyage en sac à dos</h3><span class="sub">Seul, en train, avec le pass DiscoverEU (Union européenne)</span></div>

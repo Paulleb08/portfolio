@@ -284,3 +284,52 @@ footer .small{margin-top:40px}
   [data-theme="dark"] .valo td:first-child{background:#fff;color:#000}
   [data-theme="dark"] .valo td:first-child small{color:#444}
 }
+
+/* ===== Console d'accueil rétro (4e vidéo de Paul, ui.debbie, 06/12/2026) ===== */
+.retro{padding:clamp(40px,6vw,80px) 16px clamp(30px,4vw,50px);overflow:hidden}
+.device{width:min(640px,100%);margin:0 auto;padding:clamp(16px,3vw,28px);border-radius:30px 30px 22px 22px;
+  background:linear-gradient(160deg,#ffd34d,#f2b705 55%,#d99a00);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -8px 0 rgba(0,0,0,.18),0 40px 70px -30px rgba(0,0,0,.55),0 6px 14px rgba(0,0,0,.15);
+  transform:perspective(1400px) rotateX(8deg);transform-origin:50% 100%}
+.dv-top{display:flex;gap:16px;align-items:stretch}
+.dv-screen{flex:1;min-width:0;border-radius:14px;padding:14px 16px 18px;background:radial-gradient(120% 90% at 50% 40%,#2b2410,#0d0b04);
+  border:6px solid #1a1505;box-shadow:inset 0 0 24px rgba(242,183,5,.18),inset 0 0 2px #000;color:#ffc93a;font-family:var(--cond);
+  text-shadow:0 0 6px rgba(255,190,40,.55);min-height:150px;position:relative;overflow:hidden}
+.dv-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);pointer-events:none}
+.dv-bar{display:flex;justify-content:space-between;gap:10px;font-size:.66rem;opacity:.75;margin:0 0 18px;text-transform:uppercase}
+.dv-line{font-size:clamp(1rem,2.6vw,1.45rem);line-height:1.35;margin:0}
+.dv-cur{animation:cf-blink 1s steps(1,end) infinite}
+.dv-side{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0}
+.dv-led{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8 40%,#c9a400);box-shadow:0 0 12px rgba(255,236,150,.8)}
+.dv-grill{width:34px;height:64px;border-radius:6px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 3px,transparent 3px 7px)}
+.dv-knob{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#999 55%,#555);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.dv-slot{height:10px;margin:16px 30% 14px 4%;border-radius:6px;background:linear-gradient(#777,#ddd);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.dv-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.key{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.15;padding:8px 10px;border-radius:10px;text-decoration:none;color:#111;
+  font-family:var(--cond);background:#f3f1ea;box-shadow:0 6px 0 #b9b4a5,0 10px 14px -6px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.key b{font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,3vw,1.8rem);line-height:1;letter-spacing:0}
+.key small{font-size:.6rem;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.key.k-r{background:#e8452c;color:#fff;box-shadow:0 6px 0 #9e2a18,0 10px 14px -6px rgba(0,0,0,.45)}
+.key.k-k{background:#1d1d1d;color:#f2b705;box-shadow:0 6px 0 #000,0 10px 14px -6px rgba(0,0,0,.45)}
+.key-enter{grid-column:span 1}
+.key:hover,.key:focus-visible,.key.hit{transform:translateY(4px);box-shadow:0 2px 0 #b9b4a5,0 4px 8px -4px rgba(0,0,0,.4)}
+.key.k-r:hover,.key.k-r:focus-visible,.key.k-r.hit{box-shadow:0 2px 0 #9e2a18,0 4px 8px -4px rgba(0,0,0,.4)}
+.key.k-k:hover,.key.k-k:focus-visible,.key.k-k.hit{box-shadow:0 2px 0 #000,0 4px 8px -4px rgba(0,0,0,.4)}
+.dv-hint{text-align:center;font-family:var(--cond);text-transform:uppercase;font-size:.72rem;color:var(--muted);margin:26px 0 18px}
+.dv-ticker{display:flex;width:max-content;font-family:var(--cond);text-transform:uppercase;font-size:.8rem;white-space:nowrap;animation:dv-run 32s linear infinite}
+.dv-ticker>div{padding-right:0}
+@keyframes dv-run{to{transform:translateX(-50%)}}
+@media (max-width:560px){.dv-keys{grid-template-columns:repeat(4,1fr);gap:8px}.key{padding:6px 7px}.key small{font-size:.55rem}.dv-side{width:40px}.dv-grill{height:40px}.device{transform:none}}
+@media (prefers-reduced-motion:reduce){.dv-ticker{animation:none}.dv-cur{animation:none}}
+
+/* ===== Étiquettes techniques (7e vidéo de Paul, foxrockettstudio, 06/12/2026) : chaque fiche porte une étiquette de pièce ===== */
+.sheet.fiche{position:relative}
+.sheet.fiche::before{content:"⚠  RÉF. PS-2026-" attr(data-ref) "   ✓ CONTRÔLÉ";position:absolute;z-index:2;top:-16px;right:18px;
+  padding:7px 12px 22px;min-width:190px;border:1.5px solid #111;background:#fff;color:#111;
+  font:500 .64rem/1 var(--cond);letter-spacing:.06em;white-space:pre;text-align:left;transform:rotate(1.5deg);
+  box-shadow:0 6px 12px -6px rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px);
+  background-size:calc(100% - 24px) 10px;background-position:12px calc(100% - 7px);background-repeat:no-repeat}
+[data-theme="dark"] .sheet.fiche::before{border-color:#fff}
+@media (max-width:560px){.sheet.fiche::before{right:10px;min-width:160px;font-size:.58rem}}
+@media print{.sheet.fiche::before{display:none}}

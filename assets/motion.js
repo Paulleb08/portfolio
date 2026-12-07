@@ -63,57 +63,6 @@
   setTimeout(close, 2300);
 })();
 
-// Liste des fiches (07/12/2026, demandé par Paul à la place de l'anneau) : au survol, la photo de la ligne suit la souris
-(function () {
-  var list = document.querySelector('.mlist'); if (!list) return;
-  list.addEventListener('pointermove', function (e) {
-    list.style.setProperty('--mx', e.clientX + 'px'); list.style.setProperty('--my', e.clientY + 'px');
-  });
-})();
-
-// Ouverture d'une fiche : numérote ses blocs dans l'ordre de lecture (--k = délai), puis rejoue l'animation à chaque ouverture
-(function () {
-  var sp = window.showPanel;
-  if (!sp || !document.documentElement.classList.contains('mo')) return;
-  [].slice.call(document.querySelectorAll('.panel[data-group="missions"]')).forEach(function (p) {
-    var n = 0; // en-tête, mission puis rubriques : un seul compteur, dans l'ordre de lecture
-    [].slice.call(p.querySelectorAll('.fhead>div,.mission,.fields>.field')).forEach(function (el) { el.style.setProperty('--k', n++); });
-    ['.flow li', '.photos figure'].forEach(function (sel) { // étapes et photos : leur propre cadence
-      [].slice.call(p.querySelectorAll(sel)).forEach(function (el, k) { el.style.setProperty('--k', k); });
-    });
-  });
-  function fx(p) { p.classList.remove('fx'); void p.offsetWidth; p.classList.add('fx'); }
-  window.showPanel = function (id) {
-    var p = document.getElementById(id), was = p && !p.hidden;
-    sp(id);
-    if (p && p.dataset.group === 'missions' && !was) fx(p); // fiche déjà ouverte : on ne rejoue pas l'animation (sinon elle se chargeait deux fois)
-  };
-  // la fiche ouverte au chargement s'anime une seule fois, quand elle arrive à l'écran
-  var first = document.querySelector('.panel[data-group="missions"]:not([hidden])');
-  if (first && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); if (!first.classList.contains('fx') && !first.hidden) fx(first); } }, { threshold: .05 });
-    io.observe(first);
-  }
-})();
-
-// Ouverture d'une fiche : numérote ses blocs dans l'ordre de lecture (--k = délai), puis rejoue l'animation à chaque ouverture
-(function () {
-  var sp = window.showPanel;
-  if (!sp || !document.documentElement.classList.contains('mo')) return;
-  [].slice.call(document.querySelectorAll('.panel[data-group="missions"]')).forEach(function (p) {
-    var n = 0; // en-tête, mission puis rubriques : un seul compteur, dans l'ordre de lecture
-    [].slice.call(p.querySelectorAll('.fhead>div,.mission,.fields>.field')).forEach(function (el) { el.style.setProperty('--k', n++); });
-    ['.flow li', '.photos figure'].forEach(function (sel) { // étapes et photos : leur propre cadence
-      [].slice.call(p.querySelectorAll(sel)).forEach(function (el, k) { el.style.setProperty('--k', k); });
-    });
-  });
-  window.showPanel = function (id) {
-    sp(id);
-    var p = document.getElementById(id); if (!p || p.dataset.group !== 'missions') return;
-    p.classList.remove('fx'); void p.offsetWidth; p.classList.add('fx');
-  };
-})();
-
 // Ticket de contact : s'imprime quand il arrive à l'écran
 (function () {
   var w = document.querySelector('.receipt-wrap'); if (!w) return;

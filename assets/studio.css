@@ -367,3 +367,29 @@ section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)
 .ring-on .ring-stage{height:clamp(340px,34vw,420px)}
 .ring-on .picker{top:40%}
 @media (max-width:760px){.ring-on .ring-stage{height:350px}}
+
+/* 07/12/2026, « une meilleure animation pour les fiches missions » : la fiche s'imprime depuis le lecteur, puis ses blocs
+   arrivent dans l'ordre de lecture (en-tête, mission, étapes, photos, rubriques) et l'étiquette de contrôle est tamponnée */
+@keyframes fx-print{from{clip-path:inset(-60px -24px 100% -24px);transform:translateY(-36px) scale(.985)}to{clip-path:inset(-60px -24px -24px -24px);transform:none}}
+@keyframes fx-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fx-left{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes fx-flip{from{opacity:0;transform:perspective(400px) rotateX(-90deg)}to{opacity:1;transform:none}}
+@keyframes fx-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08);background:var(--text);color:var(--bg)}100%{transform:none}}
+@keyframes fx-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fx-zoom{from{transform:scale(1.18)}to{transform:none}}
+@keyframes fx-stamp{0%{opacity:0;transform:scale(1.9) rotate(-9deg)}55%{opacity:1;transform:scale(.94) rotate(1.5deg)}75%{transform:scale(1.03) rotate(-.5deg)}100%{opacity:1;transform:none}}
+.mo .fx .sheet.fiche,.mo .sheet.fiche.fx{animation:fx-print .9s cubic-bezier(.2,.75,.2,1) both}
+.mo .fx .sheet.fiche::before,.mo .sheet.fiche.fx::before{animation:fx-stamp .5s cubic-bezier(.3,.7,.3,1) .85s both}
+.mo .fx .xp-head,.mo .fx .xp-band{animation:fx-wipe .7s cubic-bezier(.65,0,.25,1) both}
+.mo .fx [style*="--k"]{animation:fx-in .6s cubic-bezier(.2,.7,.2,1) calc(260ms + var(--k) * 70ms) both}
+.mo .fx .fhead>[style*="--k"]{animation-name:fx-left}
+.mo .fx .fhead>.no[style*="--k"]{animation-name:fx-flip}
+.mo .fx .flow li[style*="--k"]{animation:fx-pop .5s cubic-bezier(.3,.7,.3,1) calc(450ms + var(--k) * 110ms) both}
+.mo .fx .photos figure[style*="--k"]{animation:fx-wipe .8s cubic-bezier(.65,0,.25,1) calc(420ms + var(--k) * 140ms) both}
+.mo .fx .photos figure[style*="--k"] img{animation:fx-zoom 1.4s cubic-bezier(.2,.7,.2,1) calc(420ms + var(--k) * 140ms) both}
+@media print{.fx,.fx *,.fx::before,.fx *::before{animation:none!important}}
+
+/* anneau : arrêt avec un léger rebond, carte de face qui s'incline sous la souris avec un reflet */
+.ring-on .picker{transition:transform 1s cubic-bezier(.3,1.22,.4,1)}
+.ring-on .pick.front .card{transform:perspective(700px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .25s ease-out}
+.ring-on .pick.front .card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--gl,0);transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.38),transparent 55%)}

@@ -63,6 +63,59 @@
   setTimeout(close, 2300);
 })();
 
+// Boutons (vidéo d'idkwebstuff envoyée par Paul le 07/12/2026) : au survol, un petit marteau tape les lettres une à une,
+// elles tremblent de plus en plus fort ; au 14e coup elles volent en éclats puis se remettent en place.
+// Le libellé n'est découpé en lettres que pendant le survol (sinon la traduction automatique ne le lirait plus).
+(function () {
+  if (!document.documentElement.classList.contains('mo') || !matchMedia('(hover: hover)').matches || !document.body.animate) return;
+  var HAMMER = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="8" y="10.5" width="15" height="3" rx="1"/><rect x="2" y="4" width="7" height="16" rx="1.5"/></svg>', SHATTER = 14;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  [].slice.call(document.querySelectorAll('.btn')).forEach(function (b) {
+    if (b.children.length) return;
+    var text, letters, hm, hits = 0, cur = 0, over = false;
+    function aim() { // le marteau se place au-dessus d'une lettre (pas une espace)
+      var i = 0; do { cur = Math.floor(Math.random() * letters.length); } while (letters[cur].textContent === ' ' && ++i < 20);
+      hm.style.left = (letters[cur].getBoundingClientRect().left - b.getBoundingClientRect().left + letters[cur].offsetWidth / 2 - 5) + 'px';
+    }
+    function hit() {
+      if (!letters) return;
+      hits++;
+      if (hits >= SHATTER) { // éclats puis retour
+        hits = 0;
+        letters.forEach(function (l) {
+          l.animate([{ transform: 'none' }, { transform: 'translate(' + rnd(-34, 34) + 'px,' + rnd(-30, 18) + 'px) rotate(' + rnd(-120, 120) + 'deg)', opacity: .5, offset: .3 }, { transform: 'none', opacity: 1 }],
+            { duration: 1100, easing: 'cubic-bezier(.2,.8,.3,1)' });
+        });
+      } else {
+        var k = 1 + hits / SHATTER * 2.5;
+        [cur, cur - 1, cur + 1].forEach(function (i, n) {
+          var l = letters[i]; if (!l) return;
+          l.animate([{ transform: 'translate(' + rnd(-2, -4) * k / (n + 1) + 'px,' + rnd(1, 4) * k / (n + 1) + 'px) rotate(' + rnd(-14, 14) * k / (n + 1) + 'deg)' }, { transform: 'none' }],
+            { duration: 380, easing: 'cubic-bezier(.3,1.7,.5,1)' });
+        });
+      }
+      aim();
+    }
+    b.addEventListener('mouseenter', function () {
+      over = true;
+      if (!letters) {
+        text = b.textContent; b.setAttribute('aria-label', text.trim()); b.textContent = '';
+        var w = document.createElement('span'); w.className = 'bw'; w.setAttribute('aria-hidden', 'true'); b.appendChild(w); // un seul bloc : le bouton est en flex, sinon chaque lettre serait espacée
+        letters = [].map.call(text, function (ch) { var l = document.createElement('span'); l.className = 'bl'; l.textContent = ch; w.appendChild(l); return l; });
+      }
+      if (!hm) {
+        hm = document.createElement('span'); hm.className = 'hm'; hm.setAttribute('aria-hidden', 'true'); hm.innerHTML = HAMMER;
+        b.appendChild(hm); aim(); hm.addEventListener('animationiteration', hit);
+      }
+    });
+    b.addEventListener('mouseleave', function () {
+      over = false;
+      if (hm) { hm.remove(); hm = null; }
+      setTimeout(function () { if (!over && letters) { b.textContent = text; b.removeAttribute('aria-label'); letters = null; hits = 0; } }, 1200);
+    });
+  });
+})();
+
 // Ticket de contact : s'imprime quand il arrive à l'écran
 (function () {
   var w = document.querySelector('.receipt-wrap'); if (!w) return;

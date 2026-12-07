@@ -342,3 +342,12 @@ section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)
 @media (hover:hover){.mlist .pick:hover{background:var(--bg-2)}}
 .mlist .pick[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .mlist .pick[aria-pressed="true"] .d{color:inherit;opacity:.75}
+
+/* 07/12/2026, vidéo d'idkwebstuff : marteau qui tape les lettres des [BOUTONS] au survol (motion.js) ; remplace le clignotement */
+.mo .btn{position:relative}
+.mo .btn:hover{animation:none}
+.btn .bw{display:inline-block;white-space:pre}.btn .bl{display:inline-block}
+.btn .hm{position:absolute;top:-9px;left:0;width:20px;height:20px;transform-origin:92% 50%;pointer-events:none;transition:left .22s cubic-bezier(.3,.7,.3,1);
+  animation:hm-swing .46s infinite}
+@keyframes hm-swing{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}55%{transform:rotate(55deg);animation-timing-function:cubic-bezier(.6,0,.9,.4)}100%{transform:rotate(0)}}
+

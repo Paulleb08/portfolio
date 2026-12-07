@@ -6,7 +6,7 @@
   var fly = [].slice.call(document.querySelectorAll('.fly > span'));
 
   // Blocs qui arrivent en glissant (et ceux déjà dépassés s'affichent tout de suite : un défilement rapide ne doit rien sauter)
-  var REV = '.ch-stick,.cartouche,.toc>li,.about-title,.about-pts li,.about figure,.strengths article,.stats>div,.pitch,.banner p,.hero-band,.panel:not([hidden]) .sheet,.panel:not([hidden]).sheet,.table-wrap,.annexes article,.contact-box,footer .disp';
+  var REV = '.ch-stick,.cartouche,.toc>li,.about-title,.about-pts li,.about figure,.strengths article,.stats>div,.pitch,.banner p,.hero-band,.table-wrap,.annexes article,.contact-box,footer .disp';
   var items = on ? [].slice.call(document.querySelectorAll(REV)) : [];
   items.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--d', (i % 4) * 70 + 'ms'); });
   function showAll() { items.forEach(function (el) { el.classList.add('in'); }); }
@@ -63,92 +63,37 @@
   setTimeout(close, 2300);
 })();
 
-// Fiches sur un anneau 3D (vidéos envoyées par Paul le 06/12/2026) : glisser ou flèches pour tourner,
-// clic sur la carte de face = ouvrir la fiche, clic sur une carte de côté = l'amener de face. Bouton Grille / Anneau.
+// Liste des fiches (07/12/2026, demandé par Paul à la place de l'anneau) : au survol, la photo de la ligne suit la souris
 (function () {
-  var stage = document.querySelector('.ring-stage'), ring = stage && stage.querySelector('.picker');
-  if (!ring) return;
-  var picks = [].slice.call(ring.querySelectorAll('.pick')), n = picks.length, step = 360 / n, sec = document.getElementById('missions');
-  var mode = document.querySelector('.ring-mode'), cur = 0, angle = 0;
-  picks.forEach(function (p, i) { p.style.setProperty('--i', i); });
-  ring.style.setProperty('--step', step + 'deg');
-  function go(i) {
-    var d = ((i - cur) % n + n + n / 2) % n - n / 2; // plus court chemin
-    cur = (i + n) % n; angle -= d * step;
-    ring.style.setProperty('--a', angle + 'deg');
-    picks.forEach(function (p, k) { p.classList.toggle('front', k === cur); p.tabIndex = k === cur ? 0 : -1; });
-  }
-  function on(v) {
-    sec.classList.toggle('ring-on', v); mode.textContent = v ? 'Grille' : 'Anneau'; mode.setAttribute('aria-pressed', String(!v));
-    picks.forEach(function (p) { p.tabIndex = 0; });
-    if (v) go(cur);
-  }
-  // Un clic sur une carte de côté la fait tourner au lieu d'ouvrir la fiche (écouteur en capture, avant celui de la carte)
-  var moved = false;
-  ring.addEventListener('click', function (e) {
-    if (!sec.classList.contains('ring-on')) return;
-    var p = e.target.closest('.pick'); if (!p) return;
-    if (moved || !p.classList.contains('front')) { e.stopPropagation(); e.preventDefault(); if (!moved) go(picks.indexOf(p)); return; }
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && play(p)) { e.stopPropagation(); e.preventDefault(); }
-  }, true);
-  // La fiche de face devient un disque qui sort du carnet, tourne et entre dans le lecteur, puis la fiche s'ouvre
-  var player = document.querySelector('.player'), busy = false;
-  function play(p) {
-    if (busy || !player || !player.animate) return false;
-    busy = true;
-    var c = p.querySelector('.card').getBoundingClientRect(), s = player.querySelector('.pl-slot').getBoundingClientRect(), d = document.createElement('div');
-    var size = Math.min(c.width * .82, 220), x0 = c.left + c.width / 2 - size / 2, y0 = c.top + c.height / 2 - size / 2;
-    var dx = s.left + s.width / 2 - size / 2 - x0, dy = s.top - size / 2 - y0;
-    d.className = 'disc'; d.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + size + 'px;height:' + size + 'px';
-    d.style.setProperty('--img', 'url("' + p.querySelector('img').src + '")'); // adresse complète : sinon résolue depuis assets/
-    document.body.appendChild(d);
-    var lcd = player.querySelector('.pl-t'), n = String(picks.indexOf(p) + 1).padStart(2, '0');
-    d.animate([
-      { transform: 'translate(0,0) scale(.55) rotate(0deg)', opacity: 0 },
-      { transform: 'translate(0,' + (-c.height * .32) + 'px) scale(1) rotate(200deg)', opacity: 1, offset: .32 },
-      { transform: 'translate(' + dx + 'px,' + (dy - 30) + 'px) scale(.92) rotate(620deg)', opacity: 1, offset: .72 },
-      { transform: 'translate(' + dx + 'px,' + (dy + size * .45) + 'px) scale(.92,.08) rotate(760deg)', opacity: 0 }
-    ], { duration: 1500, easing: 'cubic-bezier(.65,0,.25,1)' }).onfinish = function () {
-      d.remove(); player.classList.add('playing');
-      lcd.textContent = '▶ ' + n + ' — ' + p.querySelector('.t').textContent;
-      setTimeout(function () {
-        busy = false; showPanel(p.dataset.show);
-        var f = document.getElementById(p.dataset.show); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 450);
-    };
-    return true;
-  }
-  var x0 = 0, a0 = 0, vx = 0, lx = 0, lt = 0;
-  stage.addEventListener('pointerdown', function (e) { if (!sec.classList.contains('ring-on')) return; x0 = lx = e.clientX; lt = e.timeStamp; vx = 0; a0 = angle; moved = false; stage.classList.add('drag'); });
-  stage.addEventListener('pointermove', function (e) {
-    if (!stage.classList.contains('drag')) { tilt(e); return; }
-    var dx = e.clientX - x0;
-    if (e.timeStamp > lt) { vx = vx * .5 + (e.clientX - lx) / (e.timeStamp - lt) * .5; lx = e.clientX; lt = e.timeStamp; }
-    if (!moved && Math.abs(dx) > 6) { moved = true; try { stage.setPointerCapture(e.pointerId); } catch (er) {} } // capture seulement en glissant, sinon le clic n'atteint plus la carte
-    ring.style.setProperty('--a', (a0 + dx * 0.35) + 'deg');
+  var list = document.querySelector('.mlist'); if (!list) return;
+  list.addEventListener('pointermove', function (e) {
+    list.style.setProperty('--mx', e.clientX + 'px'); list.style.setProperty('--my', e.clientY + 'px');
   });
-  function end(e) {
-    if (!stage.classList.contains('drag')) return; stage.classList.remove('drag');
-    var a = a0 + (e.clientX - x0 + Math.max(-2 * step / .35, Math.min(2 * step / .35, vx * 150))) * 0.35, k = Math.round(-a / step); angle = -k * step; cur = ((k % n) + n) % n; // élan : un geste rapide fait tourner jusqu'à 2 fiches de plus
-    ring.style.setProperty('--a', angle + 'deg');
-    picks.forEach(function (p, j) { p.classList.toggle('front', j === cur); p.tabIndex = j === cur ? 0 : -1; });
-    setTimeout(function () { moved = false; }, 0);
+})();
+
+// Ouverture d'une fiche : numérote ses blocs dans l'ordre de lecture (--k = délai), puis rejoue l'animation à chaque ouverture
+(function () {
+  var sp = window.showPanel;
+  if (!sp || !document.documentElement.classList.contains('mo')) return;
+  [].slice.call(document.querySelectorAll('.panel[data-group="missions"]')).forEach(function (p) {
+    var n = 0; // en-tête, mission puis rubriques : un seul compteur, dans l'ordre de lecture
+    [].slice.call(p.querySelectorAll('.fhead>div,.mission,.fields>.field')).forEach(function (el) { el.style.setProperty('--k', n++); });
+    ['.flow li', '.photos figure'].forEach(function (sel) { // étapes et photos : leur propre cadence
+      [].slice.call(p.querySelectorAll(sel)).forEach(function (el, k) { el.style.setProperty('--k', k); });
+    });
+  });
+  function fx(p) { p.classList.remove('fx'); void p.offsetWidth; p.classList.add('fx'); }
+  window.showPanel = function (id) {
+    var p = document.getElementById(id), was = p && !p.hidden;
+    sp(id);
+    if (p && p.dataset.group === 'missions' && !was) fx(p); // fiche déjà ouverte : on ne rejoue pas l'animation (sinon elle se chargeait deux fois)
+  };
+  // la fiche ouverte au chargement s'anime une seule fois, quand elle arrive à l'écran
+  var first = document.querySelector('.panel[data-group="missions"]:not([hidden])');
+  if (first && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); if (!first.classList.contains('fx') && !first.hidden) fx(first); } }, { threshold: .05 });
+    io.observe(first);
   }
-  // la carte de face s'incline vers la souris, avec un reflet qui suit
-  function tilt(e) {
-    var c = picks[cur].querySelector('.card'), r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, inside = x >= 0 && x <= 1 && y >= 0 && y <= 1 && e.pointerType === 'mouse';
-    c.style.setProperty('--tx', inside ? ((x - .5) * 16).toFixed(1) + 'deg' : '0deg');
-    c.style.setProperty('--ty', inside ? ((.5 - y) * 12).toFixed(1) + 'deg' : '0deg');
-    c.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(0) + '%'); c.style.setProperty('--gl', inside ? 1 : 0);
-  }
-  stage.addEventListener('pointerleave', function () { picks.forEach(function (p) { var c = p.querySelector('.card'); c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); c.style.setProperty('--gl', 0); }); });
-  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-  document.querySelector('.ring-prev').addEventListener('click', function () { go(cur - 1); });
-  document.querySelector('.ring-next').addEventListener('click', function () { go(cur + 1); });
-  stage.addEventListener('keydown', function (e) { if (!sec.classList.contains('ring-on')) return; if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } });
-  mode.addEventListener('click', function () { on(!sec.classList.contains('ring-on')); });
-  on(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-  addEventListener('beforeprint', function () { sec.classList.remove('ring-on'); });
 })();
 
 // Ouverture d'une fiche : numérote ses blocs dans l'ordre de lecture (--k = délai), puis rejoue l'animation à chaque ouverture

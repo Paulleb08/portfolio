@@ -174,28 +174,12 @@ footer .small{margin-top:40px}
 @media print{.hero-band{display:none}}
 
 /* ===== Version premium (06/12/2026, d'après les vidéos envoyées par Paul) =====
-   1. Fiches = carnets sur un anneau 3D qu'on fait tourner (glisser, flèches) ; bouton Grille / Anneau.
+   1. (anneau 3D remplacé le 07/12/2026 par la liste .mlist, voir fin du fichier)
    2. Contact = ticket récapitulatif qui s'imprime depuis le haut. */
-.ring-bar{display:flex;justify-content:center;gap:18px;margin:0 0 10px}
 .pick .card{position:relative;border-radius:4px 14px 14px 4px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.12)}
 .pick .card::before{content:"";position:absolute;inset:0 auto 0 0;width:9%;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 55%,rgba(0,0,0,.08));pointer-events:none}
 .pick img{aspect-ratio:3/4}
 .pick .t{display:block}
-/* Anneau (actif si JS + animations autorisées) */
-.ring-on .ring-stage{position:relative;height:clamp(400px,46vw,520px);perspective:1400px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
-  background:radial-gradient(60% 55% at 50% 60%,var(--bg-2),transparent 70%)}
-.ring-on .ring-stage.drag{cursor:grabbing}
-.ring-on .picker{position:absolute;left:50%;top:44%;width:0;height:0;display:block;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--R))) rotateX(-7deg) rotateY(var(--a,0deg));transition:transform .9s var(--ease)}
-.ring-on .ring-stage.drag .picker{transition:none}
-.ring-on .pick{position:absolute;width:var(--cw);left:calc(var(--cw) / -2);top:calc(var(--cw) * -.78);transform:rotateY(calc(var(--i) * var(--step))) translateZ(var(--R));backface-visibility:hidden;transition:opacity .6s var(--ease),filter .6s var(--ease)}
-.ring-on .pick:not(.front){opacity:.7;filter:saturate(.85)}
-.ring-on .pick.front .card{box-shadow:0 30px 60px -22px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.15)}
-.ring-on .pick .t,.ring-on .pick .d{text-align:center}
-.ring-on .pick:not(.front) .t,.ring-on .pick:not(.front) .d{visibility:hidden}
-.ring-on .picker{--cw:clamp(170px,17vw,230px);--step:60deg;--R:calc(var(--cw) * 1.55)}
-@media (max-width:760px){.ring-on .picker{--cw:140px;--R:190px}.ring-on .ring-stage{height:420px}}
-.ring-bar .ring-prev,.ring-bar .ring-next{display:none}
-.ring-on .ring-bar .ring-prev,.ring-on .ring-bar .ring-next{display:inline-block}
 
 /* Ticket qui s'imprime */
 .receipt-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:clamp(28px,4vw,48px)}
@@ -215,26 +199,9 @@ footer .small{margin-top:40px}
 .r-foot{text-align:center;margin-top:6px}
 .r-code{height:42px;margin:10px 6px 4px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px)}
 [data-theme="dark"] .printer{background:#333}
-@media (prefers-reduced-motion:reduce){.receipt{transform:none}.ring-on .picker{transition:none}}
+@media (prefers-reduced-motion:reduce){.receipt{transform:none}}
 [data-theme="dark"] .fhead .no,[data-theme="dark"] .fhead .no small{color:#000}
 
-/* Lecteur de disques (3e vidéo de Paul, 06/12/2026) : la fiche de face devient un disque qui entre dans le lecteur */
-.player{display:none}
-.ring-on .player{display:flex;align-items:center;gap:18px;width:min(560px,92%);margin:-34px auto 6px;padding:14px 18px;border-radius:14px;position:relative;z-index:3;
-  background:linear-gradient(180deg,#2a2a2a,#111);box-shadow:0 22px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
-.pl-slot{flex:none;width:44%;height:8px;border-radius:5px;background:#000;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.15)}
-.pl-lcd{flex:1;display:flex;align-items:center;gap:8px;min-width:0;padding:7px 10px;border-radius:6px;background:#0e1a12;color:#7dffb0;font-family:var(--cond);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
-.pl-t{overflow:hidden;text-overflow:clip}
-.pl-led{flex:none;width:7px;height:7px;border-radius:50%;background:#3a3a3a}
-.player.playing .pl-led{background:#ff3b30;box-shadow:0 0 8px #ff3b30}
-.pl-btns{display:flex;gap:6px}.pl-btns i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#666,#222)}
-.disc{position:fixed;z-index:120;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,#ddd 0 9%,rgba(0,0,0,.65) 9.5% 10.5%,transparent 11%),conic-gradient(from 20deg,#e9e9ef,#b8c4ff,#f7d4ff,#c8fff1,#fff3b0,#e9e9ef);
-  box-shadow:0 14px 30px -10px rgba(0,0,0,.5);
-  -webkit-mask:radial-gradient(circle,#0000 0 6%,#000 6.5%);mask:radial-gradient(circle,#0000 0 6%,#000 6.5%)}
-.disc::before{content:"";position:absolute;inset:16%;border-radius:50%;background:var(--img) center/cover;-webkit-mask:radial-gradient(circle,#0000 0 20%,#000 21%);mask:radial-gradient(circle,#0000 0 20%,#000 21%)}
-.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%)}
-@media (max-width:760px){.ring-on .player{margin-top:-20px;gap:10px;padding:12px}.pl-btns{display:none}}
 
 /* ===== Lecture sur téléphone (demandé par Paul le 06/12/2026) ===== */
 @media (max-width:760px){
@@ -363,14 +330,10 @@ section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)
 .ch-num{grid-area:num}
 .ch-title{grid-area:title;color:var(--text);mix-blend-mode:normal;font-size:clamp(2.1rem,7vw,6.2rem);line-height:.92;overflow-wrap:break-word}
 .ch-tag{grid-area:tag;font-size:.78rem}
-/* anneau des fiches : moins de vide entre les boutons et les carnets */
-.ring-on .ring-stage{height:clamp(340px,34vw,420px)}
-.ring-on .picker{top:40%}
-@media (max-width:760px){.ring-on .ring-stage{height:350px}}
 
-/* 07/12/2026, « une meilleure animation pour les fiches missions » : la fiche s'imprime depuis le lecteur, puis ses blocs
+/* 07/12/2026, « une meilleure animation pour les fiches missions » : la fiche monte en fondu, puis ses blocs
    arrivent dans l'ordre de lecture (en-tête, mission, étapes, photos, rubriques) et l'étiquette de contrôle est tamponnée */
-@keyframes fx-print{from{clip-path:inset(-60px -24px 100% -24px);transform:translateY(-36px) scale(.985)}to{clip-path:inset(-60px -24px -24px -24px);transform:none}}
+@keyframes fx-print{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes fx-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes fx-left{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes fx-flip{from{opacity:0;transform:perspective(400px) rotateX(-90deg)}to{opacity:1;transform:none}}
@@ -378,18 +341,45 @@ section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)
 @keyframes fx-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes fx-zoom{from{transform:scale(1.18)}to{transform:none}}
 @keyframes fx-stamp{0%{opacity:0;transform:scale(1.9) rotate(-9deg)}55%{opacity:1;transform:scale(.94) rotate(1.5deg)}75%{transform:scale(1.03) rotate(-.5deg)}100%{opacity:1;transform:none}}
-.mo .fx .sheet.fiche,.mo .sheet.fiche.fx{animation:fx-print .9s cubic-bezier(.2,.75,.2,1) both}
-.mo .fx .sheet.fiche::before,.mo .sheet.fiche.fx::before{animation:fx-stamp .5s cubic-bezier(.3,.7,.3,1) .85s both}
+.mo .fx .sheet.fiche,.mo .sheet.fiche.fx{animation:fx-print .55s cubic-bezier(.2,.75,.2,1) both}
+.mo .fx .sheet.fiche::before,.mo .sheet.fiche.fx::before{animation:fx-stamp .5s cubic-bezier(.3,.7,.3,1) .7s both}
 .mo .fx .xp-head,.mo .fx .xp-band{animation:fx-wipe .7s cubic-bezier(.65,0,.25,1) both}
-.mo .fx [style*="--k"]{animation:fx-in .6s cubic-bezier(.2,.7,.2,1) calc(260ms + var(--k) * 70ms) both}
+.mo .fx [style*="--k"]{animation:fx-in .6s cubic-bezier(.2,.7,.2,1) calc(120ms + var(--k) * 55ms) both}
 .mo .fx .fhead>[style*="--k"]{animation-name:fx-left}
 .mo .fx .fhead>.no[style*="--k"]{animation-name:fx-flip}
-.mo .fx .flow li[style*="--k"]{animation:fx-pop .5s cubic-bezier(.3,.7,.3,1) calc(450ms + var(--k) * 110ms) both}
-.mo .fx .photos figure[style*="--k"]{animation:fx-wipe .8s cubic-bezier(.65,0,.25,1) calc(420ms + var(--k) * 140ms) both}
-.mo .fx .photos figure[style*="--k"] img{animation:fx-zoom 1.4s cubic-bezier(.2,.7,.2,1) calc(420ms + var(--k) * 140ms) both}
+.mo .fx .flow li[style*="--k"]{animation:fx-pop .5s cubic-bezier(.3,.7,.3,1) calc(300ms + var(--k) * 80ms) both}
+.mo .fx .photos figure[style*="--k"]{animation:fx-wipe .8s cubic-bezier(.65,0,.25,1) calc(260ms + var(--k) * 110ms) both}
+.mo .fx .photos figure[style*="--k"] img{animation:fx-zoom 1.4s cubic-bezier(.2,.7,.2,1) calc(260ms + var(--k) * 110ms) both}
 @media print{.fx,.fx *,.fx::before,.fx *::before{animation:none!important}}
 
-/* anneau : arrêt avec un léger rebond, carte de face qui s'incline sous la souris avec un reflet */
-.ring-on .picker{transition:transform 1s cubic-bezier(.3,1.22,.4,1)}
-.ring-on .pick.front .card{transform:perspective(700px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .25s ease-out}
-.ring-on .pick.front .card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--gl,0);transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.38),transparent 55%)}
+/* 07/12/2026, « change la manière de sélectionner la fiche mission » : liste façon index (carlesfaus.com).
+   Une ligne par fiche ; au survol la ligne glisse et la photo suit la souris ; la fiche choisie est en noir. */
+.mlist{display:block;margin:0 0 10px;border-top:1px solid var(--text);counter-reset:m}
+.mlist .pick{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto 1.6em;align-items:center;column-gap:16px;width:100%;padding:16px 10px;border-bottom:1px solid var(--text);text-align:left;color:var(--text);transition:padding .45s var(--ease),background-color .3s,color .3s}
+.mlist .pick::before{counter-increment:m;content:"0" counter(m);font-family:var(--cond);font-size:.78rem;color:var(--muted)}
+.mlist .pick::after{content:"→";font-family:var(--cond);justify-self:end;transition:transform .45s var(--ease)}
+.mlist .card{display:contents}
+.mlist .card::before,.mlist .t::before,.mlist .t::after{content:none}
+.mlist .t,.mlist .pick[aria-pressed="true"] .t{grid-column:2;display:block;margin:0;padding:0;background:none;color:inherit;font-family:var(--display);font-weight:600;text-transform:none;letter-spacing:-.035em;font-size:clamp(1.25rem,2.6vw,2.2rem);line-height:1.05;text-align:left}
+.mlist .d{grid-column:3;font-size:.72rem;color:var(--muted);text-align:right;margin:0}
+.mlist .pick:hover,.mlist .pick:focus-visible{padding-left:26px}
+.mlist .pick:hover::after,.mlist .pick:focus-visible::after{transform:translateX(6px)}
+.mlist .pick[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.mlist .pick[aria-pressed="true"]::after{content:"↓"}
+.mlist .pick[aria-pressed="true"]::before,.mlist .pick[aria-pressed="true"] .d{color:inherit;opacity:.7}
+.mlist img{display:none}
+@media (hover:hover) and (min-width:761px){
+  .mlist img,.mlist .pick:hover img,.mlist .pick[aria-pressed="true"] img{display:block;position:fixed;left:0;top:0;z-index:40;width:clamp(200px,20vw,280px);aspect-ratio:4/3;height:auto;object-fit:cover;pointer-events:none;opacity:0;filter:none;
+    transform:translate3d(calc(var(--mx,0px) + 28px),calc(var(--my,0px) - 50%),0) scale(.8) rotate(-3deg);transition:opacity .25s,transform .35s var(--ease)}
+  .mlist .pick:hover img{opacity:1;transform:translate3d(calc(var(--mx,0px) + 28px),calc(var(--my,0px) - 50%),0) scale(1) rotate(0)}
+}
+@media (max-width:760px){
+  .mlist .pick{grid-template-columns:64px minmax(0,1fr) 1.2em;grid-template-rows:auto auto;row-gap:4px;padding:12px 6px}
+  .mlist .pick::before{display:none}
+  .mlist img{display:block;grid-column:1;grid-row:1/3;width:64px;height:64px;aspect-ratio:1;object-fit:cover;transform:none}
+  .mlist .t,.mlist .pick[aria-pressed="true"] .t{grid-row:1;font-size:1.15rem}
+  .mlist .d{grid-column:2;grid-row:2;text-align:left;font-size:.75rem}
+  .mlist .pick::after{grid-column:3;grid-row:1/3}
+  .mlist .pick:hover{padding-left:6px}
+}
+

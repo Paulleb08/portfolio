@@ -96,6 +96,24 @@
   }
 })();
 
+// Ouverture d'une fiche : numérote ses blocs dans l'ordre de lecture (--k = délai), puis rejoue l'animation à chaque ouverture
+(function () {
+  var sp = window.showPanel;
+  if (!sp || !document.documentElement.classList.contains('mo')) return;
+  [].slice.call(document.querySelectorAll('.panel[data-group="missions"]')).forEach(function (p) {
+    var n = 0; // en-tête, mission puis rubriques : un seul compteur, dans l'ordre de lecture
+    [].slice.call(p.querySelectorAll('.fhead>div,.mission,.fields>.field')).forEach(function (el) { el.style.setProperty('--k', n++); });
+    ['.flow li', '.photos figure'].forEach(function (sel) { // étapes et photos : leur propre cadence
+      [].slice.call(p.querySelectorAll(sel)).forEach(function (el, k) { el.style.setProperty('--k', k); });
+    });
+  });
+  window.showPanel = function (id) {
+    sp(id);
+    var p = document.getElementById(id); if (!p || p.dataset.group !== 'missions') return;
+    p.classList.remove('fx'); void p.offsetWidth; p.classList.add('fx');
+  };
+})();
+
 // Ticket de contact : s'imprime quand il arrive à l'écran
 (function () {
   var w = document.querySelector('.receipt-wrap'); if (!w) return;

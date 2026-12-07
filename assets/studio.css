@@ -174,7 +174,7 @@ footer .small{margin-top:40px}
 @media print{.hero-band{display:none}}
 
 /* ===== Version premium (06/12/2026, d'après les vidéos envoyées par Paul) =====
-   1. (anneau 3D remplacé le 07/12/2026 par la liste .mlist, voir fin du fichier)
+   1. (anneau 3D remplacé le 07/12/2026 par un sélecteur à onglets .mlist, voir fin du fichier)
    2. Contact = ticket récapitulatif qui s'imprime depuis le haut. */
 .pick .card{position:relative;border-radius:4px 14px 14px 4px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.12)}
 .pick .card::before{content:"";position:absolute;inset:0 auto 0 0;width:9%;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 55%,rgba(0,0,0,.08));pointer-events:none}
@@ -331,55 +331,14 @@ section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)
 .ch-title{grid-area:title;color:var(--text);mix-blend-mode:normal;font-size:clamp(2.1rem,7vw,6.2rem);line-height:.92;overflow-wrap:break-word}
 .ch-tag{grid-area:tag;font-size:.78rem}
 
-/* 07/12/2026, « une meilleure animation pour les fiches missions » : la fiche monte en fondu, puis ses blocs
-   arrivent dans l'ordre de lecture (en-tête, mission, étapes, photos, rubriques) et l'étiquette de contrôle est tamponnée */
-@keyframes fx-print{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes fx-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes fx-left{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
-@keyframes fx-flip{from{opacity:0;transform:perspective(400px) rotateX(-90deg)}to{opacity:1;transform:none}}
-@keyframes fx-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08);background:var(--text);color:var(--bg)}100%{transform:none}}
-@keyframes fx-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes fx-zoom{from{transform:scale(1.18)}to{transform:none}}
-@keyframes fx-stamp{0%{opacity:0;transform:scale(1.9) rotate(-9deg)}55%{opacity:1;transform:scale(.94) rotate(1.5deg)}75%{transform:scale(1.03) rotate(-.5deg)}100%{opacity:1;transform:none}}
-.mo .fx .sheet.fiche,.mo .sheet.fiche.fx{animation:fx-print .55s cubic-bezier(.2,.75,.2,1) both}
-.mo .fx .sheet.fiche::before,.mo .sheet.fiche.fx::before{animation:fx-stamp .5s cubic-bezier(.3,.7,.3,1) .7s both}
-.mo .fx .xp-head,.mo .fx .xp-band{animation:fx-wipe .7s cubic-bezier(.65,0,.25,1) both}
-.mo .fx [style*="--k"]{animation:fx-in .6s cubic-bezier(.2,.7,.2,1) calc(120ms + var(--k) * 55ms) both}
-.mo .fx .fhead>[style*="--k"]{animation-name:fx-left}
-.mo .fx .fhead>.no[style*="--k"]{animation-name:fx-flip}
-.mo .fx .flow li[style*="--k"]{animation:fx-pop .5s cubic-bezier(.3,.7,.3,1) calc(300ms + var(--k) * 80ms) both}
-.mo .fx .photos figure[style*="--k"]{animation:fx-wipe .8s cubic-bezier(.65,0,.25,1) calc(260ms + var(--k) * 110ms) both}
-.mo .fx .photos figure[style*="--k"] img{animation:fx-zoom 1.4s cubic-bezier(.2,.7,.2,1) calc(260ms + var(--k) * 110ms) both}
-@media print{.fx,.fx *,.fx::before,.fx *::before{animation:none!important}}
-
-/* 07/12/2026, « change la manière de sélectionner la fiche mission » : liste façon index (carlesfaus.com).
-   Une ligne par fiche ; au survol la ligne glisse et la photo suit la souris ; la fiche choisie est en noir. */
-.mlist{display:block;margin:0 0 10px;border-top:1px solid var(--text);counter-reset:m}
-.mlist .pick{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto 1.6em;align-items:center;column-gap:16px;width:100%;padding:16px 10px;border-bottom:1px solid var(--text);text-align:left;color:var(--text);transition:padding .45s var(--ease),background-color .3s,color .3s}
-.mlist .pick::before{counter-increment:m;content:"0" counter(m);font-family:var(--cond);font-size:.78rem;color:var(--muted)}
-.mlist .pick::after{content:"→";font-family:var(--cond);justify-self:end;transition:transform .45s var(--ease)}
+/* 07/12/2026, « enlève l'animation CD des fiches missions, fais juste un sélecteur classique » (Paul) :
+   onglets simples, fiche choisie en noir ; aucune animation à l'ouverture. */
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:0 0 18px}
+.mlist .pick{display:block;padding:12px 14px;border:1px solid var(--text);background:var(--bg);color:var(--text);text-align:left;transition:background-color .2s,color .2s}
 .mlist .card{display:contents}
-.mlist .card::before,.mlist .t::before,.mlist .t::after{content:none}
-.mlist .t,.mlist .pick[aria-pressed="true"] .t{grid-column:2;display:block;margin:0;padding:0;background:none;color:inherit;font-family:var(--display);font-weight:600;text-transform:none;letter-spacing:-.035em;font-size:clamp(1.25rem,2.6vw,2.2rem);line-height:1.05;text-align:left}
-.mlist .d{grid-column:3;font-size:.72rem;color:var(--muted);text-align:right;margin:0}
-.mlist .pick:hover,.mlist .pick:focus-visible{padding-left:26px}
-.mlist .pick:hover::after,.mlist .pick:focus-visible::after{transform:translateX(6px)}
+.mlist img,.mlist .card::before,.mlist .t::before,.mlist .t::after{display:none;content:none}
+.mlist .t,.mlist .pick[aria-pressed="true"] .t{display:block;margin:0;padding:0;background:none;color:inherit;font-family:var(--display);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:.98rem;line-height:1.2;text-align:left}
+.mlist .d{display:block;margin:4px 0 0;font-size:.72rem;color:var(--muted);text-align:left}
+@media (hover:hover){.mlist .pick:hover{background:var(--bg-2)}}
 .mlist .pick[aria-pressed="true"]{background:var(--text);color:var(--bg)}
-.mlist .pick[aria-pressed="true"]::after{content:"↓"}
-.mlist .pick[aria-pressed="true"]::before,.mlist .pick[aria-pressed="true"] .d{color:inherit;opacity:.7}
-.mlist img{display:none}
-@media (hover:hover) and (min-width:761px){
-  .mlist img,.mlist .pick:hover img,.mlist .pick[aria-pressed="true"] img{display:block;position:fixed;left:0;top:0;z-index:40;width:clamp(200px,20vw,280px);aspect-ratio:4/3;height:auto;object-fit:cover;pointer-events:none;opacity:0;filter:none;
-    transform:translate3d(calc(var(--mx,0px) + 28px),calc(var(--my,0px) - 50%),0) scale(.8) rotate(-3deg);transition:opacity .25s,transform .35s var(--ease)}
-  .mlist .pick:hover img{opacity:1;transform:translate3d(calc(var(--mx,0px) + 28px),calc(var(--my,0px) - 50%),0) scale(1) rotate(0)}
-}
-@media (max-width:760px){
-  .mlist .pick{grid-template-columns:64px minmax(0,1fr) 1.2em;grid-template-rows:auto auto;row-gap:4px;padding:12px 6px}
-  .mlist .pick::before{display:none}
-  .mlist img{display:block;grid-column:1;grid-row:1/3;width:64px;height:64px;aspect-ratio:1;object-fit:cover;transform:none}
-  .mlist .t,.mlist .pick[aria-pressed="true"] .t{grid-row:1;font-size:1.15rem}
-  .mlist .d{grid-column:2;grid-row:2;text-align:left;font-size:.75rem}
-  .mlist .pick::after{grid-column:3;grid-row:1/3}
-  .mlist .pick:hover{padding-left:6px}
-}
-
+.mlist .pick[aria-pressed="true"] .d{color:inherit;opacity:.75}

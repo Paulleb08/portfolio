@@ -118,21 +118,30 @@
     };
     return true;
   }
-  var x0 = 0, a0 = 0;
-  stage.addEventListener('pointerdown', function (e) { if (!sec.classList.contains('ring-on')) return; x0 = e.clientX; a0 = angle; moved = false; stage.classList.add('drag'); });
+  var x0 = 0, a0 = 0, vx = 0, lx = 0, lt = 0;
+  stage.addEventListener('pointerdown', function (e) { if (!sec.classList.contains('ring-on')) return; x0 = lx = e.clientX; lt = e.timeStamp; vx = 0; a0 = angle; moved = false; stage.classList.add('drag'); });
   stage.addEventListener('pointermove', function (e) {
-    if (!stage.classList.contains('drag')) return;
+    if (!stage.classList.contains('drag')) { tilt(e); return; }
     var dx = e.clientX - x0;
+    if (e.timeStamp > lt) { vx = vx * .5 + (e.clientX - lx) / (e.timeStamp - lt) * .5; lx = e.clientX; lt = e.timeStamp; }
     if (!moved && Math.abs(dx) > 6) { moved = true; try { stage.setPointerCapture(e.pointerId); } catch (er) {} } // capture seulement en glissant, sinon le clic n'atteint plus la carte
     ring.style.setProperty('--a', (a0 + dx * 0.35) + 'deg');
   });
   function end(e) {
     if (!stage.classList.contains('drag')) return; stage.classList.remove('drag');
-    var a = a0 + (e.clientX - x0) * 0.35, k = Math.round(-a / step); angle = -k * step; cur = ((k % n) + n) % n;
+    var a = a0 + (e.clientX - x0 + Math.max(-2 * step / .35, Math.min(2 * step / .35, vx * 150))) * 0.35, k = Math.round(-a / step); angle = -k * step; cur = ((k % n) + n) % n; // élan : un geste rapide fait tourner jusqu'à 2 fiches de plus
     ring.style.setProperty('--a', angle + 'deg');
     picks.forEach(function (p, j) { p.classList.toggle('front', j === cur); p.tabIndex = j === cur ? 0 : -1; });
     setTimeout(function () { moved = false; }, 0);
   }
+  // la carte de face s'incline vers la souris, avec un reflet qui suit
+  function tilt(e) {
+    var c = picks[cur].querySelector('.card'), r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, inside = x >= 0 && x <= 1 && y >= 0 && y <= 1 && e.pointerType === 'mouse';
+    c.style.setProperty('--tx', inside ? ((x - .5) * 16).toFixed(1) + 'deg' : '0deg');
+    c.style.setProperty('--ty', inside ? ((.5 - y) * 12).toFixed(1) + 'deg' : '0deg');
+    c.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(0) + '%'); c.style.setProperty('--gl', inside ? 1 : 0);
+  }
+  stage.addEventListener('pointerleave', function () { picks.forEach(function (p) { var c = p.querySelector('.card'); c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); c.style.setProperty('--gl', 0); }); });
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
   document.querySelector('.ring-prev').addEventListener('click', function () { go(cur - 1); });
   document.querySelector('.ring-next').addEventListener('click', function () { go(cur + 1); });
@@ -140,6 +149,24 @@
   mode.addEventListener('click', function () { on(!sec.classList.contains('ring-on')); });
   on(!matchMedia('(prefers-reduced-motion: reduce)').matches);
   addEventListener('beforeprint', function () { sec.classList.remove('ring-on'); });
+})();
+
+// Ouverture d'une fiche : numérote ses blocs dans l'ordre de lecture (--k = délai), puis rejoue l'animation à chaque ouverture
+(function () {
+  var sp = window.showPanel;
+  if (!sp || !document.documentElement.classList.contains('mo')) return;
+  [].slice.call(document.querySelectorAll('.panel[data-group="missions"]')).forEach(function (p) {
+    var n = 0; // en-tête, mission puis rubriques : un seul compteur, dans l'ordre de lecture
+    [].slice.call(p.querySelectorAll('.fhead>div,.mission,.fields>.field')).forEach(function (el) { el.style.setProperty('--k', n++); });
+    ['.flow li', '.photos figure'].forEach(function (sel) { // étapes et photos : leur propre cadence
+      [].slice.call(p.querySelectorAll(sel)).forEach(function (el, k) { el.style.setProperty('--k', k); });
+    });
+  });
+  window.showPanel = function (id) {
+    sp(id);
+    var p = document.getElementById(id); if (!p || p.dataset.group !== 'missions') return;
+    p.classList.remove('fx'); void p.offsetWidth; p.classList.add('fx');
+  };
 })();
 
 // Ticket de contact : s'imprime quand il arrive à l'écran

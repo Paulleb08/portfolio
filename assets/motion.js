@@ -120,7 +120,7 @@
 (function () {
   var w = document.querySelector('.receipt-wrap'); if (!w) return;
   if (!('IntersectionObserver' in window)) { w.classList.add('in'); return; }
-  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { w.classList.add('in'); io.disconnect(); } }, { threshold: .35 });
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { w.classList.add('in'); io.disconnect(); } }, { threshold: .15 });
   io.observe(w);
 })();
 

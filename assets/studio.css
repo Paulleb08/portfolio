@@ -189,7 +189,8 @@ footer .small{margin-top:40px}
   box-shadow:0 18px 30px -18px rgba(0,0,0,.35);transform:translateY(-102%);
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 9px repeat-x;
   mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 9px repeat-x}
-.receipt-wrap.in .receipt{transform:none;transition:transform 3.2s steps(30,end)}
+.receipt{will-change:transform}
+.receipt-wrap.in .receipt{transform:none;transition:transform 2.6s cubic-bezier(.33,.1,.25,1)} /* 08/12/2026 : glissement continu (avant : 30 crans, saccadé) */
 .receipt p{margin:0}
 .r-head{text-align:center;margin-bottom:4px}
 .r-head b{font-size:1.05rem;letter-spacing:.06em}
@@ -309,8 +310,6 @@ footer .small{margin-top:40px}
 .ch-title{bottom:clamp(64px,9vh,96px);transform:none}
 .ch-tag{bottom:clamp(24px,4vh,40px);opacity:1;transform:none}
 /* Ticket : la zone grandit pendant l'impression au lieu d'être réservée vide */
-.receipt-clip{max-height:24px;transition:max-height 3.2s steps(30,end)}
-.receipt-wrap.in .receipt-clip{max-height:720px}
 /* Espacements resserrés */
 section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)}
 .retro{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(20px,3vw,36px)}
@@ -319,7 +318,6 @@ section{padding-top:clamp(36px,4.5vw,64px);padding-bottom:clamp(36px,4.5vw,64px)
 .annexes .btn{margin-top:8px}
 .receipt-wrap{margin-bottom:clamp(16px,3vw,32px)}
 @media (max-width:760px){.annexes article p{margin-bottom:0}.annexes h3{margin:4px 0 6px}}
-@media (prefers-reduced-motion:reduce){.receipt-clip{max-height:none;transition:none}}
 
 /* 06/12/2026, « supprime les grands espaces vides avant chaque catégorie » : bandeau de chapitre compact, hauteur fixe
    (plus rien ne dépend de la hauteur d'écran, même en mode « version ordinateur » sur téléphone), titre + petite photo côte à côte */

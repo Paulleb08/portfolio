@@ -20,8 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/ussr.css">
-<link rel="stylesheet" href="assets/studio.css?v=20261208">
-<link rel="stylesheet" href="assets/swiss.css?v=20261222">
+<link rel="stylesheet" href="assets/studio.css?v=20261223">
+<link rel="stylesheet" href="assets/swiss.css?v=20261223">
 </head>
 <body>
 
@@ -90,19 +90,8 @@
   </div>
   </header>
 
-<!-- ============ CONSOLE D'ACCUEIL (4e vidéo de Paul : ordinateur rétro, touches P-A-U-L-S-I-G-N-E) ============ -->
-<section class="retro no-print" aria-label="Menu rapide">
-  <div class="device">
-    <div class="dv-top">
-      <div class="dv-screen"><p class="dv-bar"><span>PAUL_SIGNE / PORTFOLIO.EXE</span><span>BONJOUR</span></p><p class="dv-line" aria-live="polite"><span class="dv-txt">&gt; Bonjour, je suis Paul Signe.</span><span class="dv-cur">_</span></p></div>
-      <div class="dv-side" aria-hidden="true"><i class="dv-led"></i><span class="dv-grill"></span><i class="dv-knob"></i></div>
-    </div>
-    <div class="dv-slot" aria-hidden="true"></div>
-    <nav class="dv-keys" aria-label="Rubriques"><a class="key k-w" href="#a-propos" data-desc="Qui je suis, ma formation et mes trois points forts."><b>P</b><small>À propos</small></a><a class="key k-k" href="#missions" data-desc="Six expériences, une fiche mission chacune."><b>A</b><small>Fiches</small></a><a class="key k-r" href="#competences" data-desc="Ce que mes expériences m'ont appris, en tableau."><b>U</b><small>Compétences</small></a><a class="key k-w" href="#annexes" data-desc="Plaquette de formation, vision board, CV, appréciation de stage."><b>L</b><small>Annexes</small></a><a class="key k-w" href="cv.html" target="_blank" rel="noopener" data-desc="Mon CV d'une page, à consulter ou à télécharger."><b>S</b><small>Mon CV</small></a><a class="key k-r" href="assets/Portfolio-Paul-Signe.pdf" target="_blank" rel="noopener" data-desc="La version papier du portfolio, en A4."><b>I</b><small>PDF</small></a><a class="key k-k" href="ville.html" target="_blank" rel="noopener" data-desc="Mon vision board en pixel art : mes passions."><b>G</b><small>Ma ville</small></a><a class="key k-w" href="https://www.linkedin.com/in/paul-signe-03346239a" target="_blank" rel="noopener" data-desc="Mon profil LinkedIn."><b>N</b><small>LinkedIn</small></a><a class="key k-r" href="#contact" data-desc="Stage du 12/04 au 02/07/2027, puis alternance 2027-2028."><b>E</b><small>Stage</small></a><a class="key k-k key-enter" href="#contact" data-desc="Me contacter : téléphone, e-mail, LinkedIn."><b>↵</b><small>Me contacter</small></a></nav>
-  </div>
-  <p class="dv-hint">Survolez ou touchez une touche, ou tapez une lettre de mon nom</p>
-  <div class="dv-ticker" aria-hidden="true"><div>Stage technicien du 12/04 au 02/07/2027 ✦ Alternance 2027-2028 ✦ Bachelor de Technologie, Arts et Métiers ✦ Électronique ✦ Fabrication ✦ Relationnel ✦ Anglais B2 ✦&nbsp;</div><div>Stage technicien du 12/04 au 02/07/2027 ✦ Alternance 2027-2028 ✦ Bachelor de Technologie, Arts et Métiers ✦ Électronique ✦ Fabrication ✦ Relationnel ✦ Anglais B2 ✦&nbsp;</div></div>
-</section>
+<!-- Bandeau défilant -->
+<div class="ticker no-print" aria-hidden="true"><div><div>Stage technicien du 12/04 au 02/07/2027 ✦ Alternance 2027-2028 ✦ Bachelor de Technologie, Arts et Métiers ✦ Électronique ✦ Fabrication ✦ Relationnel ✦ Anglais B2 ✦&nbsp;</div><div>Stage technicien du 12/04 au 02/07/2027 ✦ Alternance 2027-2028 ✦ Bachelor de Technologie, Arts et Métiers ✦ Électronique ✦ Fabrication ✦ Relationnel ✦ Anglais B2 ✦&nbsp;</div></div></div>
 
 <!-- ============ SOMMAIRE (construit automatiquement) ============ -->
 <section id="sommaire" aria-labelledby="sommaire-t">
@@ -634,14 +623,16 @@
   var rail = document.getElementById('railList');
   document.querySelectorAll('section[data-toc]').forEach(function (s, i) {
     var li = document.createElement('li');
-    li.innerHTML = '<a href="#' + s.id + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="disp"></span><span aria-hidden="true">↘</span></a>';
+    li.innerHTML = '<a href="#' + s.id + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="tx"><span class="disp"></span><small></small></span><span class="go" aria-hidden="true">↓</span></a>';
+    li.querySelector('small').textContent = s.querySelector('.ch-tag').textContent;
     li.querySelector('.disp').textContent = s.dataset.toc;
     var subs = s.querySelectorAll('[data-toc-sub]');
     if (subs.length) {
       var ol = document.createElement('ol');
       subs.forEach(function (f) {
         var a = document.createElement('a');
-        a.href = '#' + f.id; a.textContent = f.dataset.tocSub;
+        var m = f.dataset.tocSub.match(/(\d+) — (.*)/); // « Fiche 01 — Titre » : numéro et titre séparés
+        a.href = '#' + f.id; a.innerHTML = '<b></b><span></span>'; a.firstChild.textContent = m[1]; a.lastChild.textContent = m[2];
         ol.appendChild(document.createElement('li')).appendChild(a);
       });
       li.appendChild(ol);
@@ -707,7 +698,7 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 window.addEventListener('beforeprint', function () { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); });
 window.addEventListener('afterprint', function () { document.body.classList.remove('print-cv'); });
 </script>
-<script src="assets/motion.js?v=20261222"></script>
+<script src="assets/motion.js?v=20261223"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
 <script src="assets/objets3d.js?v=20261222" defer></script>
 </body>

@@ -152,3 +152,13 @@
     if (e.key === 'Enter') key.click();
   });
 })();
+
+// Swiss punk (22/12/2026) : les lettres du nom échangent leurs dessins (graisse et chasse) deux par deux, tant que la couverture est à l'écran
+(function () {
+  if (!document.documentElement.classList.contains('mo') || !('IntersectionObserver' in window)) return;
+  var h = document.querySelector('.pill h1'), lines = [].map.call(document.querySelectorAll('.pill h1 span'), function (l) { return [].slice.call(l.children); }), timer;
+  if (!h || !lines.length) return;
+  function swap(a, b) { ['--wt', '--wd'].forEach(function (k) { var t = a.style.getPropertyValue(k); a.style.setProperty(k, b.style.getPropertyValue(k)); b.style.setProperty(k, t); }); }
+  function beat() { lines.forEach(function (l) { var i = Math.floor(Math.random() * l.length); swap(l[i], l[(i + 1 + Math.floor(Math.random() * (l.length - 1))) % l.length]); }); }
+  new IntersectionObserver(function (es) { clearInterval(timer); if (es[0].isIntersecting) timer = setInterval(beat, 2200); }).observe(h);
+})();

@@ -8,7 +8,7 @@
   try { gl = new T3.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
   gl.setClearColor(0, 0);
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, dpr = Math.min(devicePixelRatio || 1, 2);
-  var RED = 0xe4002b, WHITE = 0xffffff, INK = 0x0a0a0a, DARK = .56; // DARK : pièce sombre = trame plus dense
+  var BRASS = 0xc9a56a, WHITE = 0xf4efe6, INK = 0x17110f, DARK = .56; // DARK : pièce sombre = trame plus dense
 
   // Trame : le ton de chaque face devient la taille d'un point d'encre
   var VS = 'varying vec3 vN;void main(){vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
@@ -49,16 +49,16 @@
       var L = [ // [pièce, position montée, position éclatée]
         [group([at(cyl(.95, .16, WHITE), 0, 0, 0), at(cyl(.27, .7, WHITE), 0, .4, 0)]), -1.55, -3.3],
         [ring(.42, 1, .36, WHITE, DARK), -1.45, -2.35], [ring(.36, .92, .12, WHITE), -1.08, -1.6],
-        [group([lathe([[.32, 0], [.32, .75]], WHITE), at(lathe([[.335, 0], [.335, .34]], RED), 0, .04, 0)]), -1, -1], [lathe(wave, RED), -.62, -.05],
-        [spokes, 0, .8], [lathe([[.33, -.72], [.5, -.62], [.85, -.34], [1.24, .02]], RED), .02, 2.05], [lathe(cap, WHITE, DARK), -.6, 2.35], [lathe(sur, WHITE, DARK), .06, 2.95]];
+        [group([lathe([[.32, 0], [.32, .75]], WHITE), at(lathe([[.335, 0], [.335, .34]], BRASS), 0, .04, 0)]), -1, -1], [lathe(wave, BRASS), -.62, -.05],
+        [spokes, 0, .8], [lathe([[.33, -.72], [.5, -.62], [.85, -.34], [1.24, .02]], BRASS), .02, 2.05], [lathe(cap, WHITE, DARK), -.6, 2.35], [lathe(sur, WHITE, DARK), .06, 2.95]];
       var g = group(L.map(function (p) { return p[0]; }));
       g.userData.tick = function (e) { L.forEach(function (p) { p[0].position.y = p[1] + (p[2] - p[1]) * e; }); };
       return { o: g, tilt: [.35, 0, -.98], dist: 12.6, axis: 1 };
     },
     // Casque audio
     casque: function () {
-      function cup(s) { return at(rot(group([at(lathe([[.3, 0], [.62, 0], [.7, .12], [.7, .34], [.55, .42], [0, .42]], WHITE), 0, 0, 0), at(rot(part(new T3.TorusGeometry(.5, .17, 14, 40), WHITE, DARK), Math.PI / 2, 0, 0), 0, -.08, 0), at(cyl(.3, .06, RED), 0, .45, 0)]), 0, 0, s * -Math.PI / 2), s * 1.12, -.75, 0); }
-      var band = part(new T3.TorusGeometry(1.4, .1, 12, 60, Math.PI), WHITE, DARK), pad = part(new T3.TorusGeometry(1.27, .1, 12, 40, Math.PI * .5), RED); pad.rotation.z = Math.PI * .25;
+      function cup(s) { return at(rot(group([at(lathe([[.3, 0], [.62, 0], [.7, .12], [.7, .34], [.55, .42], [0, .42]], WHITE), 0, 0, 0), at(rot(part(new T3.TorusGeometry(.5, .17, 14, 40), WHITE, DARK), Math.PI / 2, 0, 0), 0, -.08, 0), at(cyl(.3, .06, BRASS), 0, .45, 0)]), 0, 0, s * -Math.PI / 2), s * 1.12, -.75, 0); }
+      var band = part(new T3.TorusGeometry(1.4, .1, 12, 60, Math.PI), WHITE, DARK), pad = part(new T3.TorusGeometry(1.27, .1, 12, 40, Math.PI * .5), BRASS); pad.rotation.z = Math.PI * .25;
       band.scale.z = pad.scale.z = 2.4;
       return { o: group([cup(1), cup(-1), at(band, 0, .05, 0), at(pad, 0, .05, 0), at(box(.1, .8, .22, WHITE), 1.4, -.35, 0), at(box(.1, .8, .22, WHITE), -1.4, -.35, 0)]), tilt: [.25, .6, .12], dist: 8.4 };
     },
@@ -73,7 +73,7 @@
     },
     // Carte Arduino et capteur à ultrasons
     arduino: function () {
-      var L = [box(2.7, .1, 2, RED), at(box(.5, .36, .48, WHITE), -1.2, .22, -.5), at(box(.6, .34, .36, WHITE, DARK), -1.1, .22, .65), at(box(1.3, .14, .34, WHITE, DARK), .45, .13, .3),
+      var L = [box(2.7, .1, 2, BRASS), at(box(.5, .36, .48, WHITE), -1.2, .22, -.5), at(box(.6, .34, .36, WHITE, DARK), -1.1, .22, .65), at(box(1.3, .14, .34, WHITE, DARK), .45, .13, .3),
         at(box(1.5, .24, .13, WHITE, DARK), .35, .17, -.88), at(box(1.2, .24, .13, WHITE, DARK), .6, .17, .88), at(box(.2, .1, .2, WHITE), -.35, .1, -.35), at(cyl(.12, .24, WHITE), -.55, .17, .45), at(cyl(.12, .24, WHITE), -.55, .17, .12)];
       for (var i = 0; i < 10; i++) [-1, 1].forEach(function (s) { L.push(at(box(.04, .1, .07, WHITE), -.1 + i * .12, .1, .3 + s * .2)); });
       var hc = group([box(1.5, .7, .08, WHITE), at(rot(ring(.16, .28, .34, WHITE, DARK), Math.PI / 2, 0, 0), -.4, 0, .04), at(rot(ring(.16, .28, .34, WHITE, DARK), Math.PI / 2, 0, 0), .4, 0, .04)]);
@@ -93,7 +93,7 @@
         for (i = 0; i < 5; i++) { h = new T3.Path(); h.absarc(Math.cos(i * 1.2566) * R * .6, Math.sin(i * 1.2566) * R * .6, R * .17, 0, Math.PI * 2, true); s.holes.push(h); }
         return part(new T3.ExtrudeGeometry(s, { depth: .42, bevelEnabled: false, curveSegments: 20 }), c, k);
       }
-      var a = at(gear(16, WHITE), -.75, -.35, -.2), b = at(gear(11, RED), -.75 + 2.295 * .86, -.35 + 2.295 * .51, -.2), t0 = Math.atan2(.51, .86);
+      var a = at(gear(16, WHITE), -.75, -.35, -.2), b = at(gear(11, BRASS), -.75 + 2.295 * .86, -.35 + 2.295 * .51, -.2), t0 = Math.atan2(.51, .86);
       var g = group([a, b]);
       g.userData.tick = function (e, t) { a.rotation.z = t * .5; b.rotation.z = t0 + Math.PI + Math.PI / 11 - (t * .5 - t0) * 16 / 11; };
       return { o: g, tilt: [-.35, .55, 0], dist: 8.6, sway: 1 };
